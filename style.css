@@ -460,10 +460,36 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; te
 
 @media (max-width: 560px) {
   .hdr-logo-img { height: 40px; }
-  .hero-content { padding-top: 120px; }
-  .bar { grid-template-columns: 1fr; gap: 10px; }
-  .field label { font-size: 14px; }
+  .hdr-in { padding-left: 16px; padding-right: 16px; }
+  .hero { min-height: auto; align-items: flex-end; }
+  .hero-content { padding: 104px 16px 28px; }
+  .eyebrow { font-size: 11px; letter-spacing: .1em; color: var(--gold-soft); text-shadow: 0 1px 8px rgba(0, 0, 0, .45); }
+  .hero h1 { font-size: clamp(36px, 11vw, 46px); margin: 10px 0 12px; }
+  .lead { font-size: 15px; line-height: 1.5; }
+  .lead br { display: none; }
+  .bar {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 14px;
+  }
+  .field { gap: 4px; }
+  .field label { font-size: 12px; }
+  .field input,
+  .field select { min-height: 44px; padding: 8px 10px; font-size: 15px; }
+  .bar .btn { min-height: 46px; font-size: 15px; }
   .offer { padding: 64px 0; }
+  .offer-in { padding: 0 16px; }
+  .offer-head { margin-bottom: 36px; }
+  .offer-head p:last-child { font-size: 16px; }
+  .dcard h3 { font-size: 30px; }
+  .dcard-content { padding: 0 18px 18px; gap: 12px; }
+  .chip { width: 110px; }
+  .chip-main { font-size: 19px; }
+  .band-sub { display: none; }
+  .savings, .help { padding: 26px 22px; }
+  .socials { gap: 8px 18px; }
 }
 
 @media (max-height: 520px) and (orientation: landscape) {
