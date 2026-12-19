@@ -44,10 +44,11 @@
 
 <main>
   <section class="hero" id="top">
-    <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+    <video class="hero-video" id="hero-video" autoplay loop playsinline preload="auto">
       <source src="media/header-video.mp4" type="video/mp4">
     </video>
     <div class="hero-shade" aria-hidden="true"></div>
+    <button class="sound-btn" id="sound-btn" type="button" aria-pressed="false">Sound on</button>
 
     <div class="hero-content">
       <p class="eyebrow">PLOT 3 VICTORY ESTATE, OLD AIRPORT ROAD, ENUGU</p>
@@ -80,6 +81,82 @@
         <p class="err" id="err" role="alert"></p>
         <button class="btn" type="submit">Check availability</button>
       </form>
+    </div>
+  </section>
+  <section class="offer" id="stays">
+    <div class="offer-in">
+      <header class="offer-head">
+        <p class="eyebrow">Flexible stays. Better value.</p>
+        <h2>Stay your way. Save more as you stay longer.</h2>
+        <p>Choose a stay that works for your schedule. Whether you're visiting for a night, spending a week in Enugu or settling in for a month, enjoy the comfort of a fully furnished apartment.</p>
+      </header>
+
+      <div class="cards">
+        <article class="card">
+          <img class="card-img" src="media/interior-1.webp" alt="Nightly stay in a furnished apartment" loading="lazy">
+          <div class="card-body">
+            <span class="card-num">01</span>
+            <h3>Nightly stay</h3>
+            <p class="price">₦[Rate] <span>per night</span></p>
+            <p class="card-text">Perfect for short visits, quick business trips and overnight stays.</p>
+            <ul class="perks">
+              <li>Flexible short-term accommodation</li>
+              <li>Fully furnished living space</li>
+              <li>Comfort and convenience throughout your stay</li>
+            </ul>
+            <a class="btn card-btn" href="#" data-wa="Hello, I'd like to enquire about a nightly stay at Extended Stay Apartment Enugu.">Enquire now</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="card-img" src="media/interior-2.jpg" alt="Weekly stay in a furnished apartment" loading="lazy">
+          <div class="card-body">
+            <span class="card-num">02</span>
+            <h3>Weekly stay</h3>
+            <p class="price">₦[Rate] <span>per week</span></p>
+            <p class="card-text">More time to settle in and enjoy your own space without the rush.</p>
+            <ul class="perks">
+              <li>Ideal for business trips and extended visits</li>
+              <li>More value for longer stays</li>
+              <li>A comfortable space for everyday living</li>
+            </ul>
+            <a class="btn card-btn" href="#" data-wa="Hello, I'd like to enquire about a weekly stay at Extended Stay Apartment Enugu.">Enquire now</a>
+          </div>
+        </article>
+
+        <article class="card best">
+          <span class="badge">Best value</span>
+          <img class="card-img" src="media/interior-3.jpg" alt="Monthly stay in a furnished apartment" loading="lazy">
+          <div class="card-body">
+            <span class="card-num">03</span>
+            <h3>Monthly stay</h3>
+            <p class="price">₦[Rate] <span>per month</span></p>
+            <p class="card-text">Settle in, make yourself at home and enjoy better value when you stay longer.</p>
+            <ul class="perks">
+              <li>Ideal for long-term visits and relocations</li>
+              <li>Greater value per night</li>
+              <li>A home-like experience for extended stays</li>
+            </ul>
+            <a class="btn card-btn gold" href="#" data-wa="Hello, I'd like to enquire about a monthly stay at Extended Stay Apartment Enugu.">Enquire about monthly stays</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="savings">
+        <div>
+          <p class="eyebrow">Your monthly savings</p>
+          <p class="save-big">Save ₦[Amount] <span>per night</span></p>
+          <p class="savings-note">Compared with the nightly rate.</p>
+        </div>
+      </div>
+
+      <div class="help">
+        <div>
+          <h3>Not sure which stay is right for you?</h3>
+          <p>Our team is happy to help you find an accommodation option that suits your plans and length of stay.</p>
+        </div>
+        <a class="btn gold" href="#" data-wa="Hello, I'm not sure which stay is right for me. Can your team help?">Talk to our team</a>
+      </div>
     </div>
   </section>
 </main>
