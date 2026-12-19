@@ -21,9 +21,9 @@
 
     <nav class="hdr-nav" aria-label="Main">
       <a href="#top">Home</a>
-      <a href="#">Our Apartments</a>
-      <a href="#">Gallery</a>
-      <a href="#">About Us</a>
+      <a href="#stays">Our Apartments</a>
+      <a href="#stays">Gallery</a>
+      <a href="#location">About Us</a>
       <a href="#" data-wa="Hello, I'd like to enquire about a stay at Extended Stay Apartment Enugu.">Contact</a>
       <a class="hdr-cta" href="#" data-wa="Hello, I'd like to book a stay at Extended Stay Apartment Enugu.">BOOK YOUR STAY</a>
     </nav>
@@ -32,9 +32,9 @@
       <summary>Menu</summary>
       <div class="hdr-drop">
         <a href="#top">Home</a>
-        <a href="#">Our Apartments</a>
-        <a href="#">Gallery</a>
-        <a href="#">About Us</a>
+        <a href="#stays">Our Apartments</a>
+        <a href="#stays">Gallery</a>
+        <a href="#location">About Us</a>
         <a href="#" data-wa="Hello, I'd like to enquire about a stay at Extended Stay Apartment Enugu.">Contact</a>
         <a href="#" data-wa="Hello, I'd like to book a stay at Extended Stay Apartment Enugu.">BOOK YOUR STAY</a>
       </div>
@@ -83,6 +83,7 @@
       </form>
     </div>
   </section>
+
   <section class="offer" id="stays">
     <div class="offer-in">
       <header class="offer-head">
@@ -91,53 +92,74 @@
         <p>Choose a stay that works for your schedule. Whether you're visiting for a night, spending a week in Enugu or settling in for a month, enjoy the comfort of a fully furnished apartment.</p>
       </header>
 
-      <div class="cards">
-        <article class="card">
-          <img class="card-img" src="media/interior-1.webp" alt="Nightly stay in a furnished apartment" loading="lazy">
-          <div class="card-body">
-            <span class="card-num">01</span>
+      <div class="stage">
+        <article class="dcard" tabindex="0" aria-label="Nightly stay">
+          <img class="dcard-img" src="media/interior-1.webp" alt="" loading="lazy">
+          <div class="dcard-glass">
+            <span class="dcard-num">01</span>
             <h3>Nightly stay</h3>
-            <p class="price">₦[Rate] <span>per night</span></p>
-            <p class="card-text">Perfect for short visits, quick business trips and overnight stays.</p>
-            <ul class="perks">
-              <li>Flexible short-term accommodation</li>
-              <li>Fully furnished living space</li>
-              <li>Comfort and convenience throughout your stay</li>
-            </ul>
-            <a class="btn card-btn" href="#" data-wa="Hello, I'd like to enquire about a nightly stay at Extended Stay Apartment Enugu.">Enquire now</a>
+            <p class="dcard-meta">₦[Rate] <span>per night</span></p>
+            <div class="dcard-more">
+              <div>
+                <p class="dcard-text">Perfect for short visits, quick business trips and overnight stays.</p>
+                <ul class="perks">
+                  <li>Flexible short-term accommodation</li>
+                  <li>Fully furnished living space</li>
+                  <li>Comfort and convenience throughout your stay</li>
+                </ul>
+              </div>
+            </div>
+            <a class="glass-btn" href="#" data-wa="Hello, I'd like to enquire about a nightly stay at Extended Stay Apartment Enugu.">
+              <span>Enquire now</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            </a>
           </div>
         </article>
 
-        <article class="card">
-          <img class="card-img" src="media/interior-2.jpg" alt="Weekly stay in a furnished apartment" loading="lazy">
-          <div class="card-body">
-            <span class="card-num">02</span>
+        <article class="dcard" tabindex="0" aria-label="Weekly stay">
+          <img class="dcard-img" src="media/interior-2.jpg" alt="" loading="lazy">
+          <div class="dcard-glass">
+            <span class="dcard-num">02</span>
             <h3>Weekly stay</h3>
-            <p class="price">₦[Rate] <span>per week</span></p>
-            <p class="card-text">More time to settle in and enjoy your own space without the rush.</p>
-            <ul class="perks">
-              <li>Ideal for business trips and extended visits</li>
-              <li>More value for longer stays</li>
-              <li>A comfortable space for everyday living</li>
-            </ul>
-            <a class="btn card-btn" href="#" data-wa="Hello, I'd like to enquire about a weekly stay at Extended Stay Apartment Enugu.">Enquire now</a>
+            <p class="dcard-meta">₦[Rate] <span>per week</span></p>
+            <div class="dcard-more">
+              <div>
+                <p class="dcard-text">More time to settle in and enjoy your own space without the rush.</p>
+                <ul class="perks">
+                  <li>Ideal for business trips and extended visits</li>
+                  <li>More value for longer stays</li>
+                  <li>A comfortable space for everyday living</li>
+                </ul>
+              </div>
+            </div>
+            <a class="glass-btn" href="#" data-wa="Hello, I'd like to enquire about a weekly stay at Extended Stay Apartment Enugu.">
+              <span>Enquire now</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            </a>
           </div>
         </article>
 
-        <article class="card best">
+        <article class="dcard best" tabindex="0" aria-label="Monthly stay, best value">
           <span class="badge">Best value</span>
-          <img class="card-img" src="media/interior-3.jpg" alt="Monthly stay in a furnished apartment" loading="lazy">
-          <div class="card-body">
-            <span class="card-num">03</span>
+          <img class="dcard-img" src="media/interior-3.jpg" alt="" loading="lazy">
+          <div class="dcard-glass">
+            <span class="dcard-num">03</span>
             <h3>Monthly stay</h3>
-            <p class="price">₦[Rate] <span>per month</span></p>
-            <p class="card-text">Settle in, make yourself at home and enjoy better value when you stay longer.</p>
-            <ul class="perks">
-              <li>Ideal for long-term visits and relocations</li>
-              <li>Greater value per night</li>
-              <li>A home-like experience for extended stays</li>
-            </ul>
-            <a class="btn card-btn gold" href="#" data-wa="Hello, I'd like to enquire about a monthly stay at Extended Stay Apartment Enugu.">Enquire about monthly stays</a>
+            <p class="dcard-meta">₦[Rate] <span>per month</span></p>
+            <div class="dcard-more">
+              <div>
+                <p class="dcard-text">Settle in, make yourself at home and enjoy better value when you stay longer.</p>
+                <ul class="perks">
+                  <li>Ideal for long-term visits and relocations</li>
+                  <li>Greater value per night</li>
+                  <li>A home-like experience for extended stays</li>
+                </ul>
+              </div>
+            </div>
+            <a class="glass-btn gold" href="#" data-wa="Hello, I'd like to enquire about a monthly stay at Extended Stay Apartment Enugu.">
+              <span>Enquire about monthly stays</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            </a>
           </div>
         </article>
       </div>
