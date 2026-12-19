@@ -3,31 +3,37 @@ const WA_NUMBER = "234XXXXXXXXXX";
 
 const $ = (id) => document.getElementById(id);
 
-// Hero bar: copy the search into the enquiry form and scroll to it.
-$("hero-form").addEventListener("submit", (e) => {
-  e.preventDefault();
-  $("f-in").value = $("hero-in").value;
-  $("f-out").value = $("hero-out").value;
-  $("f-guests").value = $("hero-guests").value;
-  $("f-unit").value = $("hero-unit").value;
-  document.getElementById("enquire").scrollIntoView({ behavior: "smooth" });
-  $("f-name").focus({ preventScroll: true });
+function waLink(message) {
+  return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(message);
+}
+
+// Header links that open WhatsApp.
+document.querySelectorAll("[data-wa]").forEach((a) => {
+  a.href = waLink(a.dataset.wa);
+  a.target = "_blank";
+  a.rel = "noopener";
 });
 
-// Enquiry form: check the fields, build the message, offer WhatsApp and copy.
-$("enquiry-form").addEventListener("submit", (e) => {
+// Close the mobile menu after a choice.
+document.querySelectorAll(".hdr-drop a").forEach((a) => {
+  a.addEventListener("click", () => {
+    const menu = document.querySelector(".hdr-menu");
+    if (menu) menu.removeAttribute("open");
+  });
+});
+
+// Search bar: check the dates, then open WhatsApp with the details.
+$("hero-form").addEventListener("submit", (e) => {
   e.preventDefault();
   const err = $("err");
   err.classList.remove("show");
   err.textContent = "";
 
-  const name = $("f-name").value.trim();
-  const phone = $("f-phone").value.trim();
-  const inDate = $("f-in").value;
-  const outDate = $("f-out").value;
+  const inDate = $("hero-in").value;
+  const outDate = $("hero-out").value;
 
-  if (!name || !phone || !inDate || !outDate) {
-    err.textContent = "Add your name, phone, check-in and check-out dates to send the enquiry.";
+  if (!inDate || !outDate) {
+    err.textContent = "Choose your check-in and check-out dates.";
     err.classList.add("show");
     return;
   }
@@ -39,38 +45,17 @@ $("enquiry-form").addEventListener("submit", (e) => {
 
   const units = { any: "Any apartment", "1": "One bedroom", "2": "Two bedroom" };
   const msg = [
-    "Enquiry: Extended Stay Apartment Enugu",
-    `Name: ${name}`,
-    `Phone: ${phone}`,
+    "Hello, I'd like to check availability at Extended Stay Apartment Enugu.",
     `Check-in: ${inDate}`,
     `Check-out: ${outDate}`,
-    `Guests: ${$("f-guests").value}`,
-    `Apartment: ${units[$("f-unit").value]}`,
-    `Note: ${$("f-msg").value.trim() || "None"}`
+    `Guests: ${$("hero-guests").value}`,
+    `Apartment: ${units[$("hero-unit").value]}`
   ].join("\n");
 
-  $("wa").href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
-  $("copy").dataset.text = msg;
-  $("copy").textContent = "Copy enquiry";
-  $("result").classList.add("show");
-
-  // Clear the form once the enquiry is ready.
-  e.target.querySelectorAll("input, textarea").forEach((f) => { f.value = ""; });
-  $("f-guests").selectedIndex = 1;
-  $("f-unit").selectedIndex = 0;
+  window.open(waLink(msg), "_blank", "noopener");
 });
 
-$("copy").addEventListener("click", async () => {
-  const text = $("copy").dataset.text || "";
-  try {
-    await navigator.clipboard.writeText(text);
-    $("copy").textContent = "Copied";
-  } catch (_) {
-    $("copy").textContent = "Copy not available here";
-  }
-});
-
-// Respect reduced motion: keep the hero still.
+// Keep the hero video still for people who ask for reduced motion.
 const video = document.querySelector(".hero-video");
 if (video && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   video.pause();
