@@ -73,11 +73,22 @@ if (video && soundBtn) {
   } else {
     video.muted = false;
     const tryPlay = video.play();
-    if (tryPlay && tryPlay.catch) {
-      tryPlay.catch(() => {
+    const unlockEvents = ["pointerdown", "keydown", "touchstart", "wheel", "scroll"];
+
+    if (tryPlay && tryPlay.then) {
+      tryPlay.then(() => setSoundLabel(true)).catch(() => {
+        // Sound is blocked until the visitor interacts with the page.
         video.muted = true;
         video.play().catch(() => {});
         setSoundLabel(false);
+
+        const unlock = () => {
+          video.muted = false;
+          video.play().catch(() => {});
+          setSoundLabel(true);
+          unlockEvents.forEach((ev) => window.removeEventListener(ev, unlock, true));
+        };
+        unlockEvents.forEach((ev) => window.addEventListener(ev, unlock, { capture: true, passive: true }));
       });
     }
     setSoundLabel(!video.muted);
