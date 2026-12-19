@@ -55,6 +55,20 @@ $("hero-form").addEventListener("submit", (e) => {
   window.open(waLink(msg), "_blank", "noopener");
 });
 
+// Offer cards: tap or press Enter to expand on touch screens and keyboards.
+document.querySelectorAll(".dcard").forEach((card) => {
+  card.addEventListener("click", (e) => {
+    if (e.target.closest("a")) return;
+    card.classList.toggle("is-open");
+  });
+  card.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      card.classList.toggle("is-open");
+    }
+  });
+});
+
 // Hero video: try to play with sound. Browsers only allow that after the visitor
 // interacts with the page, so if it's blocked, start muted and offer a sound button.
 const video = $("hero-video");
