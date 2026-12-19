@@ -15,6 +15,8 @@
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
+body { overflow-x: clip; }
+section, footer { overflow-x: clip; }
 body {
   margin: 0;
   background: var(--green);
@@ -360,7 +362,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; te
   flex-wrap: wrap;
   margin-bottom: clamp(36px, 5vw, 56px);
 }
-.tour-head > div { display: grid; gap: 14px; }
+.tour-head > div:first-child { display: grid; gap: 14px; }
 .tour h2 { font: 600 clamp(40px, 6vw, 72px)/1.02 var(--display); letter-spacing: -.02em; color: var(--white); }
 .tour-ctrl { display: flex; align-items: center; gap: 12px; }
 .tour-count { font: 500 15px var(--body); color: var(--gold-soft); letter-spacing: .08em; margin-right: 8px; }
@@ -431,31 +433,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; te
 @media (max-width: 860px) {
   .slide { aspect-ratio: 4 / 5; }
 }
-@media (max-width: 560px) {
-  .tour-btn { width: 46px; height: 46px; }
-  .slide-cap p:last-child { font-size: 15px; }
-}
-
-/* Footer */
-.ftr { background: var(--green); border-top: 1px solid rgba(172, 141, 86, .35); padding: 40px var(--pad); }
-.ftr-in { max-width: 1160px; margin: 0 auto; display: grid; gap: 14px; justify-items: start; }
-.ftr-logo { height: 56px; width: auto; }
-.ftr p { color: rgba(255, 255, 255, .8); font-size: 15px; }
-.socials { display: flex; flex-wrap: wrap; gap: 8px 22px; }
-.socials a { color: rgba(255, 255, 255, .85); font-size: 15px; text-decoration: none; }
-.socials a:hover { color: var(--gold); }
-.copy { font-size: 13px; color: rgba(255, 255, 255, .6); margin-top: 8px; }
-
-/* Tablet */
-@media (max-width: 1024px) {
-  .hdr-nav a { font-size: 14px; }
-  .hdr-cta { padding: 10px 14px; }
-}
-
-/* Mobile: menu button, swipeable cards */
-@media (max-width: 860px) {
-  .hdr-in { min-height: 72px; }
-  .hdr-logo-img { height: 46px; }
+/* Menu button replaces the full nav below 1040px */
+@media (max-width: 1040px) {
   .hdr-nav { display: none; }
   .hdr-menu { display: block; position: relative; }
   .hdr-menu summary {
@@ -497,6 +476,40 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; te
   }
   .hdr-drop a:hover { background: rgba(255, 255, 255, .06); }
   .hdr-drop a:last-child { background: var(--gold); color: var(--green); font-weight: 600; justify-content: center; }
+}
+
+/* Offer card footer wraps on tablets so price and button never overflow */
+@media (max-width: 1040px) {
+  .dcard-foot { flex-wrap: wrap; }
+  .book { flex: 1 1 auto; justify-content: space-between; }
+}
+
+@media (max-width: 560px) {
+  .slide { flex-basis: 84vw; }
+  .tour-btn { width: 46px; height: 46px; }
+  .slide-cap p:last-child { font-size: 15px; }
+}
+
+/* Footer */
+.ftr { background: var(--green); border-top: 1px solid rgba(172, 141, 86, .35); padding: 40px var(--pad); }
+.ftr-in { max-width: 1160px; margin: 0 auto; display: grid; gap: 14px; justify-items: start; }
+.ftr-logo { height: 56px; width: auto; }
+.ftr p { color: rgba(255, 255, 255, .8); font-size: 15px; }
+.socials { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.socials a { color: rgba(255, 255, 255, .85); font-size: 15px; text-decoration: none; }
+.socials a:hover { color: var(--gold); }
+.copy { font-size: 13px; color: rgba(255, 255, 255, .6); margin-top: 8px; }
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .hdr-nav a { font-size: 14px; }
+  .hdr-cta { padding: 10px 14px; }
+}
+
+/* Mobile: menu button, swipeable cards */
+@media (max-width: 860px) {
+  .hdr-in { min-height: 72px; }
+  .hdr-logo-img { height: auto; width: 170px; }
 
   .bar { grid-template-columns: 1fr 1fr; }
   .bar .btn { grid-column: 1 / -1; }
@@ -518,7 +531,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; te
 }
 
 @media (max-width: 560px) {
-  .hdr-logo-img { height: 40px; }
+  .hdr-logo-img { height: auto; width: 140px; }
   .hdr-in { padding-left: 16px; padding-right: 16px; }
   .hero { min-height: auto; align-items: flex-end; }
   .hero-content { padding: 104px 16px 28px; }
