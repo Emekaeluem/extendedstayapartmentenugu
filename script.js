@@ -7,7 +7,7 @@ function waLink(message) {
   return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(message);
 }
 
-// Header links that open WhatsApp.
+// Links that open WhatsApp.
 document.querySelectorAll("[data-wa]").forEach((a) => {
   a.href = waLink(a.dataset.wa);
   a.target = "_blank";
@@ -55,62 +55,53 @@ $("hero-form").addEventListener("submit", (e) => {
   window.open(waLink(msg), "_blank", "noopener");
 });
 
-// Offer cards: tap or press Enter to expand on touch screens and keyboards.
-document.querySelectorAll(".dcard").forEach((card) => {
-  card.addEventListener("click", (e) => {
-    if (e.target.closest("a")) return;
-    card.classList.toggle("is-open");
-  });
-  card.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      card.classList.toggle("is-open");
-    }
-  });
-});
-
-// Hero video: try to play with sound. Browsers only allow that after the visitor
-// interacts with the page, so if it's blocked, start muted and offer a sound button.
+// Hero video with sound.
+// Browsers only allow sound after the visitor taps, clicks or presses a key
+// on the page. Scrolling does not count. So we try sound straight away, and if
+// it is blocked, start muted and turn the sound on at the visitor's first tap.
 const video = $("hero-video");
 const soundBtn = $("sound-btn");
 
-function setSoundLabel(on) {
-  soundBtn.textContent = on ? "Sound on" : "Sound off";
+function setSound(on) {
   soundBtn.setAttribute("aria-pressed", String(on));
+  soundBtn.setAttribute("aria-label", on ? "Turn video sound off" : "Turn video sound on");
+}
+
+const unlockEvents = ["pointerdown", "keydown", "touchend"];
+
+function unlockOnFirstTap(e) {
+  if (e.target.closest && e.target.closest("#sound-btn")) return;
+  video.muted = false;
+  video.play().then(() => {
+    setSound(true);
+    unlockEvents.forEach((ev) => window.removeEventListener(ev, unlockOnFirstTap, true));
+  }).catch(() => {
+    video.muted = true;
+  });
 }
 
 if (video && soundBtn) {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     video.removeAttribute("autoplay");
     video.muted = true;
-    setSoundLabel(false);
+    setSound(false);
   } else {
     video.muted = false;
-    const tryPlay = video.play();
-    const unlockEvents = ["pointerdown", "keydown", "touchstart", "wheel", "scroll"];
-
-    if (tryPlay && tryPlay.then) {
-      tryPlay.then(() => setSoundLabel(true)).catch(() => {
-        // Sound is blocked until the visitor interacts with the page.
-        video.muted = true;
-        video.play().catch(() => {});
-        setSoundLabel(false);
-
-        const unlock = () => {
-          video.muted = false;
-          video.play().catch(() => {});
-          setSoundLabel(true);
-          unlockEvents.forEach((ev) => window.removeEventListener(ev, unlock, true));
-        };
-        unlockEvents.forEach((ev) => window.addEventListener(ev, unlock, { capture: true, passive: true }));
-      });
-    }
-    setSoundLabel(!video.muted);
+    video.play().then(() => {
+      setSound(true);
+    }).catch(() => {
+      video.muted = true;
+      video.play().catch(() => {});
+      setSound(false);
+      unlockEvents.forEach((ev) => window.addEventListener(ev, unlockOnFirstTap, true));
+    });
   }
 
   soundBtn.addEventListener("click", () => {
+    // The visitor is choosing now, so stop the first-tap unlock from interfering.
+    unlockEvents.forEach((ev) => window.removeEventListener(ev, unlockOnFirstTap, true));
     video.muted = !video.muted;
     video.play().catch(() => {});
-    setSoundLabel(!video.muted);
+    setSound(!video.muted);
   });
 }
