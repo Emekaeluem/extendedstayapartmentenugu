@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Extended Stay Apartment Enugu</title>
-  <meta name="description" content="Fully furnished apartments for longer stays on Old Airport Road, Enugu. See the sitting room, bedroom, kitchen and bathroom, then send an enquiry.">
+  <meta name="description" content="Fully furnished apartments for extended stays on Old Airport Road, Enugu.">
   <link rel="icon" href="media/white-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,27 +14,29 @@
 <body>
 
 <header class="hdr">
-  <div class="wrap hdr-in">
+  <div class="hdr-in">
     <a class="hdr-logo" href="#top" aria-label="Extended Stay Apartment Enugu home">
       <img src="media/white-logo.png" alt="Extended Stay Apartment Enugu" class="hdr-logo-img">
     </a>
+
     <nav class="hdr-nav" aria-label="Main">
       <a href="#top">Home</a>
-      <a href="#apartment">Our Apartments</a>
-      <a href="#apartment">Gallery</a>
-      <a href="#location">About Us</a>
-      <a href="#enquire">Contact</a>
-      <a class="hdr-cta" href="#enquire">BOOK YOUR STAY</a>
+      <a href="#">Our Apartments</a>
+      <a href="#">Gallery</a>
+      <a href="#">About Us</a>
+      <a href="#" data-wa="Hello, I'd like to enquire about a stay at Extended Stay Apartment Enugu.">Contact</a>
+      <a class="hdr-cta" href="#" data-wa="Hello, I'd like to book a stay at Extended Stay Apartment Enugu.">BOOK YOUR STAY</a>
     </nav>
+
     <details class="hdr-menu">
       <summary>Menu</summary>
       <div class="hdr-drop">
         <a href="#top">Home</a>
-        <a href="#apartment">Our Apartments</a>
-        <a href="#apartment">Gallery</a>
-        <a href="#location">About Us</a>
-        <a href="#enquire">Contact</a>
-        <a href="#enquire">BOOK YOUR STAY</a>
+        <a href="#">Our Apartments</a>
+        <a href="#">Gallery</a>
+        <a href="#">About Us</a>
+        <a href="#" data-wa="Hello, I'd like to enquire about a stay at Extended Stay Apartment Enugu.">Contact</a>
+        <a href="#" data-wa="Hello, I'd like to book a stay at Extended Stay Apartment Enugu.">BOOK YOUR STAY</a>
       </div>
     </details>
   </div>
@@ -46,7 +48,8 @@
       <source src="media/header-video.mp4" type="video/mp4">
     </video>
     <div class="hero-shade" aria-hidden="true"></div>
-    <div class="wrap hero-content">
+
+    <div class="hero-content">
       <p class="eyebrow">PLOT 3 VICTORY ESTATE, OLD AIRPORT ROAD, ENUGU</p>
       <h1>A stay you can picture.</h1>
       <p class="lead">Fully furnished apartments for extended stays in Enugu.<br>Settle in for weeks or months, with the space, comfort and everyday conveniences that make it feel like home.</p>
@@ -54,11 +57,11 @@
       <form class="bar" id="hero-form" aria-label="Check availability">
         <div class="field">
           <label for="hero-in">Check-in</label>
-          <input type="date" id="hero-in">
+          <input type="date" id="hero-in" required>
         </div>
         <div class="field">
           <label for="hero-out">Check-out</label>
-          <input type="date" id="hero-out">
+          <input type="date" id="hero-out" required>
         </div>
         <div class="field">
           <label for="hero-guests">Guests</label>
@@ -74,188 +77,21 @@
             <option value="2">Two bedroom</option>
           </select>
         </div>
-        <button class="btn btn-green" type="submit">Check availability</button>
-      </form>
-    </div>
-  </section>
-
-  <section id="apartment">
-    <div class="wrap">
-      <div class="s-head">
-        <p class="eyebrow">The apartment</p>
-        <h2>See the whole place before you ask.</h2>
-        <p>Walk through each room, one at a time, so you know exactly what to expect.</p>
-      </div>
-      <div class="rooms">
-        <article class="room">
-          <div class="photo" role="img" aria-label="Photo placeholder: sitting room">Photo to add: sitting room</div>
-          <span class="room-num">01</span>
-          <h3>Sitting room</h3>
-          <p>The first space you will see. Made for rest, work and visitors.</p>
-        </article>
-        <article class="room">
-          <div class="photo" role="img" aria-label="Photo placeholder: bedroom">Photo to add: bedroom</div>
-          <span class="room-num">02</span>
-          <h3>Bedroom</h3>
-          <p>Room to unwind, with the bed, the light and the space around it.</p>
-        </article>
-        <article class="room">
-          <div class="photo" role="img" aria-label="Photo placeholder: kitchen">Photo to add: kitchen</div>
-          <span class="room-num">03</span>
-          <h3>Kitchen</h3>
-          <p>Everything you need to cook, eat and plan your day.</p>
-        </article>
-        <article class="room">
-          <div class="photo" role="img" aria-label="Photo placeholder: bathroom">Photo to add: bathroom</div>
-          <span class="room-num">04</span>
-          <h3>Bathroom</h3>
-          <p>Clean, complete and easy to use from the first morning.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="rates" class="paper">
-    <div class="wrap">
-      <div class="s-head">
-        <p class="eyebrow">Rates</p>
-        <h2>Choose the length of your stay.</h2>
-        <p>Book by the night, the week or the month. Longer stays are what we are built for.</p>
-      </div>
-      <div class="rates">
-        <div class="rate">
-          <span class="tag">Nightly</span>
-          <h3>Short visits</h3>
-          <div class="price">Rate to confirm <span>per night</span></div>
-          <p>Ideal for a few nights, business trips and visiting family.</p>
-        </div>
-        <div class="rate feature">
-          <span class="tag">Most booked</span>
-          <h3>Weekly stays</h3>
-          <div class="price">Rate to confirm <span>per week</span></div>
-          <p>A settled base for a project, a course or a short assignment.</p>
-        </div>
-        <div class="rate">
-          <span class="tag">Extended</span>
-          <h3>Monthly stays</h3>
-          <div class="price">Rate to confirm <span>per month</span></div>
-          <p>For relocation, long assignments and the months in between.</p>
-        </div>
-      </div>
-      <p class="note">Sample content: confirm every rate, unit and amenity before launch.</p>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="s-head">
-        <p class="eyebrow">Included</p>
-        <h2>Everything you need from day one.</h2>
-      </div>
-      <ul class="amen">
-        <li>Fully furnished living space</li>
-        <li>Equipped kitchen</li>
-        <li>Wi-Fi</li>
-        <li>Power backup</li>
-        <li>Air conditioning</li>
-        <li>Laundry</li>
-        <li>Secure parking</li>
-        <li>Security on the estate</li>
-      </ul>
-      <p class="note">Sample list: confirm each item for every unit.</p>
-    </div>
-  </section>
-
-  <section id="location" class="paper">
-    <div class="wrap loc">
-      <div>
-        <p class="eyebrow">Location</p>
-        <h2>Find us on Old Airport Road.</h2>
-        <address>Plot 3 Victory Estate<br>Old Airport Road<br>Enugu State, Nigeria</address>
-        <a class="btn btn-green" href="https://maps.google.com/?q=Plot+3+Victory+Estate+Old+Airport+Road+Enugu" target="_blank" rel="noopener">Open in Google Maps</a>
-      </div>
-      <div class="map" role="img" aria-label="Map placeholder">
-        <div><strong>Map to add</strong>Plot 3 Victory Estate, Old Airport Road, Enugu</div>
-      </div>
-    </div>
-  </section>
-
-  <section id="enquire">
-    <div class="wrap enq">
-      <div>
-        <p class="eyebrow">Enquire</p>
-        <h2>Check availability for your dates.</h2>
-        <p class="lead">Tell us when you are coming and how many of you. We will confirm the apartment and the rate for those dates.</p>
-      </div>
-      <form class="card" id="enquiry-form" novalidate>
-        <div class="field">
-          <label for="f-name">Full name</label>
-          <input type="text" id="f-name" autocomplete="name" required>
-        </div>
-        <div class="field">
-          <label for="f-phone">Phone or WhatsApp</label>
-          <input type="tel" id="f-phone" autocomplete="tel" required>
-        </div>
-        <div class="field">
-          <label for="f-in">Check-in</label>
-          <input type="date" id="f-in" required>
-        </div>
-        <div class="field">
-          <label for="f-out">Check-out</label>
-          <input type="date" id="f-out" required>
-        </div>
-        <div class="field">
-          <label for="f-guests">Guests</label>
-          <select id="f-guests">
-            <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="f-unit">Apartment</label>
-          <select id="f-unit">
-            <option value="any">Any apartment</option>
-            <option value="1">One bedroom</option>
-            <option value="2">Two bedroom</option>
-          </select>
-        </div>
-        <div class="field full">
-          <label for="f-msg">Anything we should know? (optional)</label>
-          <textarea id="f-msg"></textarea>
-        </div>
         <p class="err" id="err" role="alert"></p>
-        <button class="btn btn-green" type="submit">Send enquiry</button>
-        <div class="result" id="result" aria-live="polite">
-          <p>Your enquiry is ready. Send it on WhatsApp, or copy it and paste it anywhere.</p>
-          <div class="row">
-            <a class="btn btn-green" id="wa" href="#" target="_blank" rel="noopener">Open WhatsApp</a>
-            <button class="btn btn-ghost" type="button" id="copy">Copy enquiry</button>
-          </div>
-        </div>
+        <button class="btn" type="submit">Check availability</button>
       </form>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="foot">
-      <div>
-        <img src="media/white-logo.png" alt="Extended Stay Apartment Enugu" class="foot-logo">
-        <p>Plot 3 Victory Estate<br>Old Airport Road, Enugu State, Nigeria</p>
-      </div>
-      <div>
-        <h3>Follow</h3>
-        <a href="https://www.instagram.com/extendedstayapartmentenugu" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.tiktok.com/@extendedstayapartment" target="_blank" rel="noopener">TikTok</a>
-        <a href="https://www.facebook.com/share/14mvbtELbFL/" target="_blank" rel="noopener">Facebook</a>
-      </div>
-      <div>
-        <h3>Explore</h3>
-        <a href="#apartment">The apartment</a>
-        <a href="#rates">Rates</a>
-        <a href="#location">Location</a>
-        <a href="#enquire">Enquire</a>
-      </div>
+<footer class="ftr">
+  <div class="ftr-in">
+    <img src="media/white-logo.png" alt="Extended Stay Apartment Enugu" class="ftr-logo">
+    <p>Plot 3 Victory Estate, Old Airport Road, Enugu State, Nigeria</p>
+    <div class="socials">
+      <a href="https://www.instagram.com/extendedstayapartmentenugu" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@extendedstayapartment" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.facebook.com/share/14mvbtELbFL/" target="_blank" rel="noopener">Facebook</a>
     </div>
     <p class="copy">© 2026 Extended Stay Apartment Enugu. All rights reserved.</p>
   </div>
