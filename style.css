@@ -1,234 +1,511 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Extended Stay Apartment Enugu</title>
-  <meta name="description" content="Fully furnished apartments for extended stays on Old Airport Road, Enugu.">
-  <link rel="icon" href="media/white-logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+:root {
+  --green: #023226;
+  --green-2: #0c4a3a;
+  --gold: #AC8D56;
+  --gold-soft: #E2CBA0;
+  --white: #FFFFFF;
+  --ink: #15241F;
+  --muted: #55645E;
+  --line: #DCE1DC;
+  --display: 'Outfit', system-ui, sans-serif;
+  --body: 'Manrope', system-ui, sans-serif;
+  --pad: clamp(16px, 4vw, 40px);
+  color-scheme: light;
+}
 
-<header class="hdr">
-  <div class="hdr-in">
-    <a class="hdr-logo" href="#top" aria-label="Extended Stay Apartment Enugu home">
-      <img src="media/white-logo.png" alt="Extended Stay Apartment Enugu" class="hdr-logo-img">
-    </a>
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--green);
+  color: var(--white);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+p { margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; text-wrap: balance; margin: 0; }
 
-    <nav class="hdr-nav" aria-label="Main">
-      <a href="#top">Home</a>
-      <a href="#stays">Our Apartments</a>
-      <a href="#tour">Gallery</a>
-      <a href="#pair">About Us</a>
-      <a href="#" data-wa="Hello, I'd like to enquire about a stay at Extended Stay Apartment Enugu.">Contact</a>
-      <a class="hdr-cta" href="#" data-wa="Hello, I'd like to book a stay at Extended Stay Apartment Enugu.">BOOK YOUR STAY</a>
-    </nav>
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--green);
+  color: var(--white);
+  font: 600 15px var(--body);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background .2s ease;
+}
+.btn:hover { background: var(--green-2); }
+.btn.gold { background: var(--gold); color: var(--green); }
+.btn.gold:hover { background: #b8995f; }
 
-    <div class="hdr-right">
-      <button class="snd" id="sound-btn" type="button" aria-pressed="false" aria-label="Turn video sound on">
-        <svg class="i-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
-        <svg class="i-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>
-      </button>
+/* Header */
+.hdr {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--green);
+  border-bottom: 1px solid rgba(172, 141, 86, .45);
+  padding-top: env(safe-area-inset-top);
+}
+.hdr-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 80px;
+  padding: 10px var(--pad);
+}
+.hdr-logo { display: flex; align-items: center; flex: none; }
+.hdr-logo-img { height: 56px; width: auto; }
+.hdr-nav { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 28px); flex-wrap: wrap; justify-content: flex-end; }
+.hdr-nav a { color: rgba(255, 255, 255, .88); text-decoration: none; font-size: 15px; white-space: nowrap; }
+.hdr-nav a:hover { color: var(--gold); }
+.hdr-cta {
+  background: var(--gold);
+  color: var(--green) !important;
+  font-weight: 600;
+  padding: 12px 18px;
+  border-radius: 10px;
+}
+.hdr-cta:hover { background: #b8995f; }
+.hdr-right { display: flex; align-items: center; gap: 12px; flex: none; }
 
-      <details class="hdr-menu">
-        <summary>Menu</summary>
-        <div class="hdr-drop">
-          <a href="#top">Home</a>
-          <a href="#stays">Our Apartments</a>
-          <a href="#tour">Gallery</a>
-          <a href="#pair">About Us</a>
-          <a href="#" data-wa="Hello, I'd like to enquire about a stay at Extended Stay Apartment Enugu.">Contact</a>
-          <a href="#" data-wa="Hello, I'd like to book a stay at Extended Stay Apartment Enugu.">BOOK YOUR STAY</a>
-        </div>
-      </details>
-    </div>
-  </div>
-</header>
+.snd {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .5);
+  background: transparent;
+  color: var(--white);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+}
+.snd:hover { border-color: var(--gold); color: var(--gold); }
+.snd[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--green); }
+.snd .i-off { display: none; }
+.snd[aria-pressed="false"] .i-on { display: none; }
+.snd[aria-pressed="false"] .i-off { display: block; }
 
-<main>
-  <section class="hero" id="top">
-    <video class="hero-video" id="hero-video" autoplay loop playsinline preload="auto">
-      <source src="media/header-video.mp4" type="video/mp4">
-    </video>
-    <div class="hero-shade" aria-hidden="true"></div>
+.hdr-menu { display: none; }
+.hdr-drop { display: none; }
 
-    <div class="hero-content">
-      <p class="eyebrow">PLOT 3 VICTORY ESTATE, OLD AIRPORT ROAD, ENUGU</p>
-      <h1>A stay you can picture.</h1>
-      <p class="lead">Fully furnished apartments for extended stays in Enugu.<br>Settle in for weeks or months, with the space, comfort and everyday conveniences that make it feel like home.</p>
+/* Hero */
+.hero {
+  position: relative;
+  min-height: min(92vh, 860px);
+  min-height: min(92dvh, 860px);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--green);
+}
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(2, 50, 38, .30) 0%, rgba(2, 50, 38, .75) 70%, rgba(2, 50, 38, .92) 100%);
+}
+.hero-content {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 140px var(--pad) clamp(32px, 6vw, 64px);
+}
+.eyebrow {
+  font-size: clamp(11px, 1.6vw, 13px);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  line-height: 1.5;
+}
+.hero h1 {
+  font-size: clamp(38px, 8.5vw, 84px);
+  margin: 14px 0 18px;
+  letter-spacing: -.01em;
+  max-width: 14ch;
+}
+.lead { font-size: clamp(16px, 2vw, 19px); color: rgba(255, 255, 255, .88); max-width: 620px; }
 
-      <form class="bar" id="hero-form" aria-label="Check availability">
-        <div class="field">
-          <label for="hero-in">Check-in</label>
-          <input type="date" id="hero-in" required>
-        </div>
-        <div class="field">
-          <label for="hero-out">Check-out</label>
-          <input type="date" id="hero-out" required>
-        </div>
-        <div class="field">
-          <label for="hero-guests">Guests</label>
-          <select id="hero-guests">
-            <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="hero-unit">Apartment</label>
-          <select id="hero-unit">
-            <option value="any">Any apartment</option>
-            <option value="1">One bedroom</option>
-            <option value="2">Two bedroom</option>
-          </select>
-        </div>
-        <p class="err" id="err" role="alert"></p>
-        <button class="btn" type="submit">Check availability</button>
-      </form>
-    </div>
-  </section>
+/* Search bar */
+.bar {
+  margin-top: clamp(24px, 4vw, 40px);
+  background: var(--white);
+  color: var(--ink);
+  border-radius: 16px;
+  padding: clamp(14px, 2vw, 18px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  gap: 12px;
+  align-items: end;
+  box-shadow: 0 18px 40px rgba(2, 50, 38, .25);
+}
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field label { font-size: 13px; font-weight: 600; color: var(--muted); }
+.field input,
+.field select {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #F5F3EE;
+  color: var(--ink);
+  font: 500 16px var(--body);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.field input:focus,
+.field select:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+.bar .btn { min-height: 50px; width: 100%; }
+.err { grid-column: 1 / -1; color: #8a1f1f; font-size: 14px; display: none; }
+.err.show { display: block; }
 
-  <section class="offer" id="stays">
-    <div class="offer-in">
-      <header class="offer-head">
-        <p class="eyebrow">Flexible stays. Better value.</p>
-        <h2>Stay your way. Save more as you stay longer.</h2>
-        <p>Choose a stay that works for your schedule. Whether you're visiting for a night, spending a week in Enugu or settling in for a month, enjoy the comfort of a fully furnished apartment.</p>
-      </header>
+/* Offer section */
+.offer {
+  background: #FFFFFF;
+  color: var(--ink);
+  padding: clamp(72px, 10vw, 128px) 0;
+}
+.offer-in { max-width: 1200px; margin: 0 auto; padding: 0 var(--pad); }
+.offer .eyebrow { color: #8C7444; font-size: 14px; }
+.offer-head { max-width: 820px; display: grid; gap: 16px; margin-bottom: clamp(44px, 6vw, 68px); }
+.offer h2 { font: 600 clamp(40px, 6.4vw, 76px)/1.02 var(--display); letter-spacing: -.02em; color: var(--green); }
+.offer-head p:last-child { color: var(--muted); font-size: 18px; max-width: 640px; }
 
-      <div class="stage">
-        <article class="dcard">
-          <div class="dcard-media">
-            <img class="dcard-img" src="media/interior-1.webp" alt="Furnished nightly stay apartment" loading="lazy">
-            <span class="tag">Flexible</span>
-          </div>
-          <div class="dcard-info">
-            <div class="dcard-title-row">
-              <h3>Nightly stay</h3>
-              <span class="pill-out">Per night</span>
-            </div>
-            <p class="dcard-sub">Perfect for short visits, quick business trips and overnight stays.</p>
-            <div class="dcard-foot">
-              <span class="price">₦[Rate]</span>
-              <a class="book" href="#" data-wa="Hello, I'd like to enquire about a nightly stay at Extended Stay Apartment Enugu.">Enquire now <span class="book-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a>
-            </div>
-          </div>
-        </article>
+/* Offer cards: white card, photo on top, details and action below */
+.stage {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+.dcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  background: #FFFFFF;
+  border: 1px solid #E7E4DD;
+  border-radius: 26px;
+  box-shadow: 0 22px 44px -26px rgba(2, 50, 38, .35);
+}
+.dcard-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--green-2);
+}
+.dcard-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  background: var(--green);
+  color: var(--white);
+  font: 600 12px/1 var(--body);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 8px 12px;
+  border-radius: 999px;
+}
+.tag.gold { background: var(--gold); color: var(--green); }
+.dcard-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 8px 8px;
+}
+.dcard-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dcard h3 {
+  font: 600 26px/1.15 var(--display);
+  color: var(--ink);
+  letter-spacing: -.01em;
+}
+.pill-out {
+  flex: none;
+  border: 1px solid #D5D9D6;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font: 500 13px/1.2 var(--body);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.dcard-sub { font: 400 15px/1.5 var(--body); color: #7C8782; }
+.dcard-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+.price {
+  background: #EFEEEA;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 12px 22px;
+  font: 600 16px/1 var(--body);
+  white-space: nowrap;
+}
+.book {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 7px 7px 22px;
+  border-radius: 999px;
+  background: var(--green);
+  color: var(--white);
+  font: 600 15px/1 var(--body);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .2s ease;
+}
+.book:hover { background: var(--green-2); }
+.book-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--green);
+  display: grid;
+  place-items: center;
+}
 
-        <article class="dcard">
-          <div class="dcard-media">
-            <img class="dcard-img" src="media/interior-2.jpg" alt="Furnished weekly stay apartment" loading="lazy">
-            <span class="tag">Settle in</span>
-          </div>
-          <div class="dcard-info">
-            <div class="dcard-title-row">
-              <h3>Weekly stay</h3>
-              <span class="pill-out">Per week</span>
-            </div>
-            <p class="dcard-sub">More room to settle in, without the rush.</p>
-            <div class="dcard-foot">
-              <span class="price">₦[Rate]</span>
-              <a class="book" href="#" data-wa="Hello, I'd like to enquire about a weekly stay at Extended Stay Apartment Enugu.">Enquire now <span class="book-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a>
-            </div>
-          </div>
-        </article>
+/* Savings and help: side by side on desktop */
+.pair {
+  margin-top: clamp(40px, 6vw, 64px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.savings {
+  background: var(--green);
+  color: var(--white);
+  border-radius: 28px;
+  padding: clamp(28px, 4vw, 40px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+.savings .eyebrow { color: var(--gold-soft); }
+.save-big { font: 600 clamp(34px, 5vw, 56px)/1.05 var(--display); margin: 6px 0 4px; }
+.save-big span { font: 500 16px var(--body); color: rgba(255, 255, 255, .8); }
+.savings-note { color: rgba(255, 255, 255, .8); font-size: 15px; }
+.help {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: clamp(28px, 4vw, 40px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.help h3 { font: 600 24px/1.2 var(--display); color: var(--green); }
+.help p { color: var(--muted); font-size: 15px; }
+.help .btn { margin-top: 8px; }
 
-        <article class="dcard">
-          <div class="dcard-media">
-            <img class="dcard-img" src="media/interior-3.jpg" alt="Furnished monthly stay apartment" loading="lazy">
-            <span class="tag gold">Best value</span>
-          </div>
-          <div class="dcard-info">
-            <div class="dcard-title-row">
-              <h3>Monthly stay</h3>
-              <span class="pill-out">Per month</span>
-            </div>
-            <p class="dcard-sub">Settle in and enjoy better value the longer you stay.</p>
-            <div class="dcard-foot">
-              <span class="price">₦[Rate]</span>
-              <a class="book" href="#" data-wa="Hello, I'd like to enquire about a monthly stay at Extended Stay Apartment Enugu.">Enquire now <span class="book-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a>
-            </div>
-          </div>
-        </article>
-      </div>
+/* Room tour: one full-width row per room, photo and text alternating */
+.tour {
+  background: var(--green);
+  padding: clamp(72px, 10vw, 128px) 0;
+}
+.tour-in {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--pad);
+  display: grid;
+  gap: clamp(56px, 8vw, 104px);
+}
+.tour-head { max-width: 760px; display: grid; gap: 14px; }
+.tour h2 { font: 600 clamp(40px, 6vw, 72px)/1.02 var(--display); letter-spacing: -.02em; color: var(--white); }
+.tour-head p:last-child { color: rgba(255, 255, 255, .82); font-size: 18px; }
+.row {
+  display: flex;
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+}
+.row.rev { flex-direction: row-reverse; }
+.row-img {
+  flex: 1.25;
+  min-width: 0;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 24px;
+  background: var(--green-2);
+}
+.row-text { flex: 1; min-width: 0; display: grid; gap: 14px; }
+.row-text .eyebrow { color: var(--gold); }
+.row-text h3 { font: 600 clamp(30px, 4vw, 48px)/1.05 var(--display); color: var(--white); letter-spacing: -.01em; }
+.row-text p:last-child { color: rgba(255, 255, 255, .85); font-size: 17px; }
 
-      <div class="pair" id="pair">
-        <div class="savings">
-          <p class="eyebrow">Your monthly savings</p>
-          <p class="save-big">Save ₦[Amount] <span>per night</span></p>
-          <p class="savings-note">Compared with the nightly rate.</p>
-        </div>
-        <div class="help">
-          <h3>Not sure which stay is right for you?</h3>
-          <p>Our team is happy to help you find an accommodation option that suits your plans and length of stay.</p>
-          <a class="btn gold" href="#" data-wa="Hello, I'm not sure which stay is right for me. Can your team help?">Talk to our team</a>
-        </div>
-      </div>
-    </div>
-  </section>
+/* Footer */
+.ftr { background: var(--green); border-top: 1px solid rgba(172, 141, 86, .35); padding: 40px var(--pad); }
+.ftr-in { max-width: 1160px; margin: 0 auto; display: grid; gap: 14px; justify-items: start; }
+.ftr-logo { height: 56px; width: auto; }
+.ftr p { color: rgba(255, 255, 255, .8); font-size: 15px; }
+.socials { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.socials a { color: rgba(255, 255, 255, .85); font-size: 15px; text-decoration: none; }
+.socials a:hover { color: var(--gold); }
+.copy { font-size: 13px; color: rgba(255, 255, 255, .6); margin-top: 8px; }
 
-  <section class="tour" id="tour">
-    <div class="tour-in">
-      <header class="tour-head">
-        <p class="eyebrow">Take a tour</p>
-        <h2>Every room, before you arrive.</h2>
-        <p>Walk through each space of your apartment, from the sitting room to the bathroom, so you know what to expect before you book.</p>
-      </header>
+/* Tablet */
+@media (max-width: 1024px) {
+  .hdr-nav a { font-size: 14px; }
+  .hdr-cta { padding: 10px 14px; }
+}
 
-      <article class="row">
-        <img class="row-img" src="media/room-sitting.jpg" alt="Sitting room of the furnished apartment" loading="lazy">
-        <div class="row-text">
-          <p class="eyebrow">01 · Sitting room</p>
-          <h3>Where you unwind</h3>
-          <p>A comfortable, well-lit space to relax after a long day out or a day of work.</p>
-        </div>
-      </article>
+/* Mobile: menu button, swipeable cards */
+@media (max-width: 860px) {
+  .hdr-in { min-height: 72px; }
+  .hdr-logo-img { height: 46px; }
+  .hdr-nav { display: none; }
+  .hdr-menu { display: block; position: relative; }
+  .hdr-menu summary {
+    list-style: none;
+    cursor: pointer;
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, .45);
+    padding: 10px 18px;
+    border-radius: 10px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .hdr-menu summary::-webkit-details-marker { display: none; }
+  .hdr-menu[open] .hdr-drop {
+    display: grid;
+    gap: 4px;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 12px);
+    width: min(280px, calc(100vw - 2 * var(--pad)));
+    background: var(--green);
+    padding: 12px;
+    border: 1px solid rgba(172, 141, 86, .5);
+    border-radius: 14px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .35);
+  }
+  .hdr-drop a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 14px;
+    border-radius: 10px;
+    color: var(--white);
+    text-decoration: none;
+    font-size: 16px;
+  }
+  .hdr-drop a:hover { background: rgba(255, 255, 255, .06); }
+  .hdr-drop a:last-child { background: var(--gold); color: var(--green); font-weight: 600; justify-content: center; }
 
-      <article class="row rev">
-        <img class="row-img" src="media/room-bedroom.jpg" alt="Bedroom of the furnished apartment" loading="lazy">
-        <div class="row-text">
-          <p class="eyebrow">02 · Bedroom</p>
-          <h3>Rest well</h3>
-          <p>A quiet bedroom made for good sleep, whether you are staying for a night or a month.</p>
-        </div>
-      </article>
+  .bar { grid-template-columns: 1fr 1fr; }
+  .bar .btn { grid-column: 1 / -1; }
 
-      <article class="row">
-        <img class="row-img" src="media/room-kitchen.jpg" alt="Kitchen of the furnished apartment" loading="lazy">
-        <div class="row-text">
-          <p class="eyebrow">03 · Kitchen</p>
-          <h3>Cook at home</h3>
-          <p>A kitchen with everything you need to make your own meals and settle in like a local.</p>
-        </div>
-      </article>
+  .stage {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 16px;
+    margin: 0 calc(var(--pad) * -1);
+    padding: 0 var(--pad) 8px;
+  }
+  .stage::-webkit-scrollbar { display: none; }
+  .dcard { flex: 0 0 min(82vw, 340px); scroll-snap-align: center; }
+  .pair { grid-template-columns: 1fr; }
 
-      <article class="row rev">
-        <img class="row-img" src="media/room-bathroom.jpg" alt="Bathroom of the furnished apartment" loading="lazy">
-        <div class="row-text">
-          <p class="eyebrow">04 · Bathroom</p>
-          <h3>Fresh and private</h3>
-          <p>A clean, private bathroom that makes every day start on the right foot.</p>
-        </div>
-      </article>
-    </div>
-  </section>
-</main>
+  .row,
+  .row.rev { flex-direction: column; align-items: stretch; }
+  .row-img { flex: none; }
+}
 
-<footer class="ftr">
-  <div class="ftr-in">
-    <img src="media/white-logo.png" alt="Extended Stay Apartment Enugu" class="ftr-logo">
-    <p>Plot 3 Victory Estate, Old Airport Road, Enugu State, Nigeria</p>
-    <div class="socials">
-      <a href="https://www.instagram.com/extendedstayapartmentenugu" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.tiktok.com/@extendedstayapartment" target="_blank" rel="noopener">TikTok</a>
-      <a href="https://www.facebook.com/share/14mvbtELbFL/" target="_blank" rel="noopener">Facebook</a>
-    </div>
-    <p class="copy">© 2026 Extended Stay Apartment Enugu. All rights reserved.</p>
-  </div>
-</footer>
+@media (max-width: 560px) {
+  .hdr-logo-img { height: 40px; }
+  .hdr-in { padding-left: 16px; padding-right: 16px; }
+  .hero { min-height: auto; align-items: flex-end; }
+  .hero-content { padding: 104px 16px 28px; }
+  .eyebrow { font-size: 11px; letter-spacing: .1em; color: var(--gold-soft); text-shadow: 0 1px 8px rgba(0, 0, 0, .45); }
+  .hero h1 { font-size: clamp(36px, 11vw, 46px); margin: 10px 0 12px; }
+  .lead { font-size: 15px; line-height: 1.5; }
+  .lead br { display: none; }
+  .bar {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 14px;
+  }
+  .field { gap: 4px; }
+  .field label { font-size: 12px; }
+  .field input,
+  .field select { min-height: 44px; padding: 8px 10px; font-size: 15px; }
+  .bar .btn { min-height: 46px; font-size: 15px; }
+  .offer { padding: 64px 0; }
+  .offer-in { padding: 0 16px; }
+  .offer-head { margin-bottom: 36px; }
+  .offer-head p:last-child { font-size: 16px; }
+  .dcard h3 { font-size: 22px; }
+  .dcard-info { padding: 14px 6px 6px; }
+  .price { padding: 11px 18px; font-size: 15px; }
+  .book { padding: 6px 6px 6px 18px; font-size: 14px; }
+  .book-arrow { width: 30px; height: 30px; }
+  .savings, .help { padding: 26px 22px; }
+  .socials { gap: 8px 18px; }
+}
 
-<script src="script.js"></script>
-</body>
-</html>
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero { min-height: 100dvh; }
+  .hero-content { padding-top: 96px; padding-bottom: 20px; }
+  .hero h1 { font-size: clamp(30px, 6vw, 48px); }
+  .lead { font-size: 15px; }
+  .bar { margin-top: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
