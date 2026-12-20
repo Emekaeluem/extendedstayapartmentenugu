@@ -105,3 +105,81 @@ if (video && soundBtn) {
     setSound(!video.muted);
   });
 }
+
+// New booking section (third homepage section).
+// Uses its own IDs (bk-*) and reuses the WhatsApp settings from script.js
+// (WA_NUMBER and waLink). It does not touch the hero form.
+(function () {
+  const form = document.getElementById("bk-form");
+  if (!form) return;
+
+  const inEl = document.getElementById("bk-in");
+  const outEl = document.getElementById("bk-out");
+  const guestsEl = document.getElementById("bk-guests");
+  const unitEl = document.getElementById("bk-unit");
+  const err = document.getElementById("bk-err");
+
+  // Local date as YYYY-MM-DD, so the date inputs are not limited by UTC.
+  function todayISO() {
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+  function addDays(iso, days) {
+    const [y, m, d] = iso.split("-").map(Number);
+    const dt = new Date(y, m - 1, d + days);
+    const pad = (n) => String(n).padStart(2, "0");
+    return dt.getFullYear() + "-" + pad(dt.getMonth() + 1) + "-" + pad(dt.getDate());
+  }
+
+  const today = todayISO();
+  inEl.min = today;
+  outEl.min = addDays(today, 1);
+
+  // Keep check-out after check-in as the visitor picks dates.
+  inEl.addEventListener("change", () => {
+    if (!inEl.value) return;
+    const minOut = addDays(inEl.value, 1);
+    outEl.min = minOut;
+    if (outEl.value && outEl.value < minOut) outEl.value = "";
+  });
+
+  function showError(text) {
+    err.textContent = text;
+    err.classList.add("show");
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    err.classList.remove("show");
+    err.textContent = "";
+
+    const inDate = inEl.value;
+    const outDate = outEl.value;
+
+    if (!inDate || !outDate) {
+      showError("Choose your check-in and check-out dates.");
+      return;
+    }
+    if (inDate < today) {
+      showError("Check-in cannot be in the past.");
+      return;
+    }
+    if (outDate <= inDate) {
+      showError("Check-out must be after check-in.");
+      return;
+    }
+
+    // Same message structure as the hero booking bar.
+    const units = { any: "Any apartment", "1": "One bedroom", "2": "Two bedroom" };
+    const msg = [
+      "Hello, I'd like to check availability at Extended Stay Apartment Enugu.",
+      `Check-in: ${inDate}`,
+      `Check-out: ${outDate}`,
+      `Guests: ${guestsEl.value}`,
+      `Apartment: ${units[unitEl.value]}`
+    ].join("\n");
+
+    window.open(waLink(msg), "_blank", "noopener");
+  });
+})();
