@@ -21,7 +21,7 @@
 // ===== Pricing =====
 // Enter the management-approved rates in naira here. Leave a rate as null until it is approved.
 // Nothing is shown as a price until it is entered. Savings only show when they are positive.
-const PRICING = { nightly: null, weekly: null, monthly: null };
+const PRICING = { nightly: 150000, weekly: 1050000, monthly: 4200000 };
 const PRICING_DAYS = 30;
 
 (function () {
