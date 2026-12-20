@@ -227,6 +227,75 @@
       </article>
     </div>
   </section>
+  <section class="stage2" id="tour-2" aria-labelledby="tour2-title">
+    <div class="stage2-bg" aria-hidden="true">
+      <img src="media/sitting-room.jpg" class="is-active" alt="">
+      <img src="media/bedroom.jpg" alt="">
+      <img src="media/kitchen.jpg" alt="">
+      <img src="media/bathroom.jpg" alt="">
+    </div>
+    <div class="stage2-shade" aria-hidden="true"></div>
+
+    <div class="stage2-in">
+      <div class="stage2-main">
+        <p class="eyebrow">Take a tour</p>
+        <div class="stage2-copy">
+          <div class="is-active">
+            <h2 id="tour2-title">Sitting room</h2>
+            <p>A comfortable, well-lit space to relax after a long day out or a day of work.</p>
+          </div>
+          <div>
+            <h2>Bedroom</h2>
+            <p>A quiet bedroom made for good sleep, whether you are staying for a night or a month.</p>
+          </div>
+          <div>
+            <h2>Kitchen</h2>
+            <p>A kitchen with everything you need to make your own meals and settle in like a local.</p>
+          </div>
+          <div>
+            <h2>Bathroom</h2>
+            <p>A clean, private bathroom that makes every day start on the right foot.</p>
+          </div>
+        </div>
+        <a class="stage2-cta" href="#" data-wa="Hello, I'd like to book a viewing at Extended Stay Apartment Enugu.">Book a viewing</a>
+      </div>
+
+      <div class="stage2-rail">
+        <button class="tour-btn" id="s2-prev" type="button" aria-label="Previous room">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <div class="stage2-cards" id="s2-cards" role="tablist" aria-label="Choose a room">
+          <button class="s2-card is-active" type="button" role="tab" aria-selected="true" data-index="0">
+            <img src="media/sitting-room.jpg" alt="">
+            <span class="s2-shade" aria-hidden="true"></span>
+            <span class="s2-meta"><span class="s2-label">01 · Relax</span><strong>Sitting room</strong></span>
+          </button>
+          <button class="s2-card" type="button" role="tab" aria-selected="false" data-index="1">
+            <img src="media/bedroom.jpg" alt="">
+            <span class="s2-shade" aria-hidden="true"></span>
+            <span class="s2-meta"><span class="s2-label">02 · Rest</span><strong>Bedroom</strong></span>
+          </button>
+          <button class="s2-card" type="button" role="tab" aria-selected="false" data-index="2">
+            <img src="media/kitchen.jpg" alt="">
+            <span class="s2-shade" aria-hidden="true"></span>
+            <span class="s2-meta"><span class="s2-label">03 · Cook</span><strong>Kitchen</strong></span>
+          </button>
+          <button class="s2-card" type="button" role="tab" aria-selected="false" data-index="3">
+            <img src="media/bathroom.jpg" alt="">
+            <span class="s2-shade" aria-hidden="true"></span>
+            <span class="s2-meta"><span class="s2-label">04 · Freshen</span><strong>Bathroom</strong></span>
+          </button>
+        </div>
+        <button class="tour-btn" id="s2-next" type="button" aria-label="Next room">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+
+      <div class="stage2-count" aria-live="polite">
+        <span id="s2-count">01</span><span class="line" aria-hidden="true"></span><span>04</span>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="ftr">
@@ -273,6 +342,44 @@
   track.addEventListener("scroll", update, { passive: true });
   window.addEventListener("resize", update);
   update();
+})();
+</script>
+<script>
+// Second room tour: clicking a card changes the background photo and the details.
+(function () {
+  var root = document.getElementById("tour-2");
+  if (!root) return;
+  var cards = Array.prototype.slice.call(root.querySelectorAll(".s2-card"));
+  var bgs = Array.prototype.slice.call(root.querySelectorAll(".stage2-bg img"));
+  var copies = Array.prototype.slice.call(root.querySelectorAll(".stage2-copy > div"));
+  var rail = document.getElementById("s2-cards");
+  var count = document.getElementById("s2-count");
+  var prev = document.getElementById("s2-prev");
+  var next = document.getElementById("s2-next");
+  var n = cards.length;
+  var current = 0;
+
+  function show(i) {
+    current = (i + n) % n;
+    cards.forEach(function (c, k) {
+      c.classList.toggle("is-active", k === current);
+      c.setAttribute("aria-selected", k === current ? "true" : "false");
+    });
+    bgs.forEach(function (b, k) { b.classList.toggle("is-active", k === current); });
+    copies.forEach(function (c, k) { c.classList.toggle("is-active", k === current); });
+    count.textContent = String(current + 1).padStart(2, "0");
+    var card = cards[current];
+    rail.scrollTo({ left: card.offsetLeft - 4, behavior: "smooth" });
+  }
+
+  cards.forEach(function (c, k) { c.addEventListener("click", function () { show(k); }); });
+  prev.addEventListener("click", function () { show(current - 1); });
+  next.addEventListener("click", function () { show(current + 1); });
+  root.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") show(current + 1);
+    if (e.key === "ArrowLeft") show(current - 1);
+  });
+  show(0);
 })();
 </script>
 <script src="script.js"></script>
