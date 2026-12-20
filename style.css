@@ -833,19 +833,15 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; te
 /* Hero eyebrow stays readable over the video */
 .hero .eyebrow { color: var(--gold-soft); text-shadow: 0 1px 12px rgba(0, 0, 0, .55); }
 
-/* New booking section (third homepage section). Scoped to .bk so nothing else changes. */
-
+/* New booking section (third homepage section): photo with headline */
 .bk {
-  padding: clamp(56px, 8vw, 110px) var(--pad) clamp(70px, 9vw, 120px);
+  padding: clamp(56px, 8vw, 110px) var(--pad);
   background: #fff;
 }
 .bk-wrap {
   max-width: 1200px;
   margin: 0 auto;
-  position: relative;
 }
-
-/* Photo with rounded corners and a dark gradient for readable text */
 .bk-media {
   position: relative;
   min-height: clamp(460px, 58vw, 600px);
@@ -872,7 +868,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; te
   background: linear-gradient(180deg, rgba(2, 50, 38, 0.35) 0%, rgba(2, 50, 38, 0.78) 100%);
 }
 .bk-copy {
-  padding: clamp(28px, 5vw, 64px) clamp(24px, 5vw, 64px) clamp(120px, 12vw, 150px);
+  padding: clamp(28px, 5vw, 64px);
   max-width: 760px;
   color: #fff;
 }
@@ -907,114 +903,15 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; te
 }
 .bk-cta:hover { background: #b8995f; }
 
-/* Floating white booking panel overlapping the bottom edge of the photo */
-.bk-panel {
-  position: relative;
-  z-index: 2;
-  margin: -84px clamp(16px, 4vw, 40px) 0;
-  background: #fff;
-  border-radius: 22px;
-  box-shadow: 0 24px 60px rgba(2, 50, 38, 0.16), 0 2px 8px rgba(2, 50, 38, 0.06);
-  padding: clamp(20px, 2.6vw, 28px);
-  display: grid;
-  grid-template-columns: 1fr 1fr auto;
-  gap: 14px;
-  align-items: end;
-}
-.bk-field {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
-}
-.bk-field label {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--muted);
-}
-.bk-field input,
-.bk-field select {
-  width: 100%;
-  min-height: 52px;
-  padding: 0 14px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #fff;
-  font: inherit;
-  font-size: 16px;
-  color: var(--ink);
-  appearance: none;
-  -webkit-appearance: none;
-}
-.bk-field select {
-  background-image: linear-gradient(45deg, transparent 50%, var(--green) 50%),
-    linear-gradient(135deg, var(--green) 50%, transparent 50%);
-  background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%;
-  background-size: 6px 6px, 6px 6px;
-  background-repeat: no-repeat;
-  padding-right: 36px;
-}
-.bk-field input:focus-visible,
-.bk-field select:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
-}
-.bk-panel .btn {
-  min-height: 52px;
-  padding: 0 26px;
-  border-radius: 12px;
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-.bk-panel .btn svg { flex: none; }
-.bk-err {
-  grid-column: 1 / -1;
-  margin: 0;
-  color: #8a1f1f;
-  font-size: 14px;
-  display: none;
-}
-.bk-err.show { display: block; }
-
-/* Tablet: two-column fields, full-width button below */
-@media (max-width: 860px) {
-  .bk-panel {
-    grid-template-columns: 1fr 1fr;
-    margin-top: -64px;
-  }
-  .bk-panel .btn {
-    grid-column: 1 / -1;
-    width: 100%;
-    justify-content: center;
-  }
-  .bk-media { min-height: 520px; }
-}
-
-/* Phone: single column, everything full width */
 @media (max-width: 560px) {
   .bk { padding-top: 44px; }
   .bk-media { min-height: 520px; border-radius: 22px; }
-  .bk-copy { padding: 28px 22px 130px; }
+  .bk-copy { padding: 28px 22px; }
   .bk-cta { width: 100%; }
-  .bk-panel {
-    grid-template-columns: 1fr;
-    margin: -72px 12px 0;
-    border-radius: 18px;
-    padding: 18px;
-    gap: 12px;
-  }
-  .bk-field input,
-  .bk-field select { min-height: 50px; }
 }
-
-/* Very narrow phones */
 @media (max-width: 380px) {
   .bk-copy h2 { font-size: 34px; }
-  .bk-panel { margin-left: 8px; margin-right: 8px; }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .bk-cta { transition: none; }
 }
