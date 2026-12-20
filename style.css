@@ -774,7 +774,10 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; te
 @media (max-width: 560px) {
   .hdr-logo-img { height: auto; width: 140px; }
   .hdr-in { padding-left: 16px; padding-right: 16px; gap: 12px; }
-  .hero { min-height: auto; align-items: flex-end; }
+  .hero { min-height: 100vh; min-height: 100svh; align-items: flex-end; }
+  .hero-shade {
+    background: linear-gradient(180deg, rgba(2, 50, 38, .18) 0%, rgba(2, 50, 38, .34) 38%, rgba(2, 50, 38, .82) 70%, rgba(2, 50, 38, .94) 100%);
+  }
   .hero-content { padding: 104px 16px 28px; }
   .eyebrow { font-size: 11px; letter-spacing: .1em; color: var(--gold-soft); text-shadow: 0 1px 8px rgba(0, 0, 0, .45); }
   .hero h1 { font-size: clamp(36px, 11vw, 46px); margin: 10px 0 12px; }
