@@ -269,22 +269,44 @@
     </div>
   </section>
 
-  <section class="reviews" id="reviews" aria-labelledby="reviews-title" hidden>
+  <section class="reviews" id="reviews" aria-labelledby="reviews-title">
     <div class="reviews-in">
       <header class="reviews-head">
-        <p class="eyebrow">Guest reviews</p>
-        <h2 id="reviews-title">What guests say</h2>
+        <div>
+          <p class="eyebrow">Experiences that matter</p>
+          <h2 id="reviews-title">Don't Just Take Our Word for It.</h2>
+        </div>
+        <p class="reviews-lead">The best way to understand a stay is through the experiences of those who have been here. Discover what our guests have to say about their time at Extended Stay Apartment Enugu.</p>
       </header>
-      <div class="reviews-list" id="reviews-list"></div>
+
+      <div class="reviews-track" id="reviews-track" tabindex="0" aria-label="Guest reviews. Use the arrow keys or buttons to browse."></div>
+
+      <div class="reviews-ctrl">
+        <button class="tour-btn" id="rev-prev" type="button" aria-label="Previous review">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <span class="reviews-count" id="rev-count" aria-live="polite">01 / 03</span>
+        <button class="tour-btn" id="rev-next" type="button" aria-label="Next review">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
     </div>
   </section>
 
-  <section class="cta-band" id="book" aria-labelledby="cta-title">
+  <section class="cta" id="book" aria-labelledby="cta-title">
+    <div class="cta-bg" aria-hidden="true">
+      <img src="media/sitting-room.jpg" alt="" loading="lazy">
+    </div>
+    <div class="cta-shade" aria-hidden="true"></div>
     <div class="cta-in">
-      <p class="eyebrow">Ready when you are</p>
-      <h2 id="cta-title">Ready to settle in?</h2>
-      <p>Message us on WhatsApp with your dates and we'll help you find the right stay.</p>
-      <a class="cta-btn" href="#" data-wa="Hello, I'd like to book a stay at Extended Stay Apartment Enugu.">BOOK YOUR STAY</a>
+      <p class="eyebrow">Your stay in Enugu</p>
+      <h2 id="cta-title">A Stay You Can Picture. <span class="cta-gold">A Place You'll Love Coming Back To.</span></h2>
+      <p class="cta-lead">Looking for a comfortable, fully furnished apartment in Enugu? Let's help you find the right space for your stay.</p>
+      <a class="cta-btn" href="#" data-wa="Hello, I'd like to enquire about a stay at Extended Stay Apartment Enugu.">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20.5 4.4 16A8.5 8.5 0 1 1 8 19.6z"/><path d="M9.2 8.6c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.6 1.4c.1.3 0 .5-.2.7l-.4.5c.5 1 1.3 1.8 2.3 2.3l.5-.4c.2-.2.4-.2.7-.1l1.4.7c.3.1.4.3.4.5v.5c0 .3 0 .6-.5.9-.5.3-1.2.5-2.1.3-1.5-.4-3-1.4-4.2-2.7-1.1-1.2-2.1-2.8-2.3-4.1-.1-.6.1-1 .5-1.5z"/></svg>
+        <span>ENQUIRE ON WHATSAPP</span>
+      </a>
+      <p class="cta-line">Let's make your stay in Enugu worthwhile.</p>
     </div>
   </section>
 </main>
@@ -341,38 +363,82 @@
 })();
 </script>
 <script>
-// Guest reviews: add real reviews to this list. The section stays hidden while it is empty.
-// Example entry: { name: "Guest name", stay: "Stayed 3 weeks", rating: 5, text: "Review text" }
+// Guest reviews carousel.
+// To add real reviews, put them in REVIEWS below: { name, date, rating, text }.
+// Until then, clearly marked placeholder cards are shown so the layout stays complete.
 (function () {
   var REVIEWS = [];
-  var section = document.getElementById("reviews");
-  var list = document.getElementById("reviews-list");
-  if (!section || !list || REVIEWS.length === 0) return;
-  section.hidden = false;
-  REVIEWS.forEach(function (r) {
-    var rating = Math.max(1, Math.min(5, r.rating || 5));
-    var card = document.createElement("article");
-    card.className = "review-card";
-    var stars = document.createElement("p");
-    stars.className = "stars";
-    stars.setAttribute("aria-label", rating + " out of 5 stars");
-    stars.textContent = "★".repeat(rating) + "☆".repeat(5 - rating);
-    var text = document.createElement("p");
-    text.className = "review-text";
-    text.textContent = "“" + r.text + "”";
-    var meta = document.createElement("div");
-    meta.className = "review-meta";
-    var name = document.createElement("strong");
-    name.textContent = r.name;
-    var stay = document.createElement("span");
-    stay.textContent = r.stay || "";
-    meta.appendChild(name);
-    meta.appendChild(stay);
-    card.appendChild(stars);
+  var PLACEHOLDER_COUNT = 3;
+
+  var track = document.getElementById("reviews-track");
+  var prev = document.getElementById("rev-prev");
+  var next = document.getElementById("rev-next");
+  var count = document.getElementById("rev-count");
+  if (!track || !prev || !next || !count) return;
+
+  var isPlaceholder = REVIEWS.length === 0;
+  var items = isPlaceholder ? Array.apply(null, Array(PLACEHOLDER_COUNT)).map(function () { return null; }) : REVIEWS;
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  items.forEach(function (r) {
+    var card = el("article", "review-card" + (isPlaceholder ? " is-placeholder" : ""));
+
+    var top = el("div", "review-top");
+    if (isPlaceholder) {
+      top.appendChild(el("p", "stars is-empty", "☆☆☆☆☆"));
+      top.appendChild(el("span", "review-date", "[Date of stay]"));
+    } else {
+      var rating = Math.max(1, Math.min(5, r.rating || 5));
+      var stars = el("p", "stars", "★".repeat(rating) + "☆".repeat(5 - rating));
+      stars.setAttribute("aria-label", rating + " out of 5 stars");
+      top.appendChild(stars);
+      top.appendChild(el("span", "review-date", r.date || ""));
+    }
+
+    var text = el("p", "review-text", isPlaceholder ? "[Guest review goes here. Replace with the guest's own words.]" : "\u201C" + r.text + "\u201D");
+
+    var meta = el("div", "review-meta");
+    var initial = isPlaceholder ? "" : (r.name || "G").charAt(0).toUpperCase();
+    meta.appendChild(el("span", "avatar", initial));
+    var who = el("div");
+    who.appendChild(el("strong", "", isPlaceholder ? "[Guest name]" : r.name));
+    who.appendChild(el("span", "role", isPlaceholder ? "[Guest location or stay type]" : (r.stay || "")));
+    meta.appendChild(who);
+
+    card.appendChild(top);
     card.appendChild(text);
     card.appendChild(meta);
-    list.appendChild(card);
+    track.appendChild(card);
   });
+
+  var total = items.length;
+  function step() {
+    var cards = track.children;
+    if (cards.length < 2) return track.clientWidth;
+    return cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+  }
+  function update() {
+    var i = Math.round(track.scrollLeft / step());
+    i = Math.max(0, Math.min(i, total - 1));
+    count.textContent = String(i + 1).padStart(2, "0") + " / " + String(total).padStart(2, "0");
+    prev.disabled = track.scrollLeft <= 2;
+    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+  }
+  prev.addEventListener("click", function () { track.scrollBy({ left: -step(), behavior: "smooth" }); });
+  next.addEventListener("click", function () { track.scrollBy({ left: step(), behavior: "smooth" }); });
+  track.addEventListener("scroll", update, { passive: true });
+  track.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") track.scrollBy({ left: step(), behavior: "smooth" });
+    if (e.key === "ArrowLeft") track.scrollBy({ left: -step(), behavior: "smooth" });
+  });
+  window.addEventListener("resize", update);
+  update();
 })();
 </script>
 <script src="script.js"></script>
