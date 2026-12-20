@@ -169,6 +169,50 @@
     </div>
   </section>
 
+  <section class="bk" id="book-search" aria-labelledby="bk-title">
+    <div class="bk-wrap">
+      <div class="bk-media">
+        <img class="bk-img" src="media/interior-1.webp" alt="" width="1024" height="683" loading="lazy" decoding="async">
+        <div class="bk-shade" aria-hidden="true"></div>
+        <div class="bk-copy">
+          <h2 id="bk-title">Find Your Home Away From Home</h2>
+          <p>Discover comfortable, fully furnished apartments for your short and extended stays in Enugu.</p>
+          <a class="bk-cta" href="#stays">Explore Apartments</a>
+        </div>
+      </div>
+
+      <form class="bk-panel" id="bk-form" aria-label="Check availability">
+        <div class="bk-field">
+          <label for="bk-in">Check-in</label>
+          <input type="date" id="bk-in" required>
+        </div>
+        <div class="bk-field">
+          <label for="bk-out">Check-out</label>
+          <input type="date" id="bk-out" required>
+        </div>
+        <div class="bk-field">
+          <label for="bk-guests">Guests</label>
+          <select id="bk-guests">
+            <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+          </select>
+        </div>
+        <div class="bk-field">
+          <label for="bk-unit">Apartment</label>
+          <select id="bk-unit">
+            <option value="any">Any apartment</option>
+            <option value="1">One bedroom</option>
+            <option value="2">Two bedroom</option>
+          </select>
+        </div>
+        <button class="btn" type="submit">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          Check Availability
+        </button>
+        <p class="bk-err" id="bk-err" role="alert"></p>
+      </form>
+    </div>
+  </section>
+
   <section class="stage2" id="tour-2" aria-labelledby="tour2-title">
     <div class="stage2-bg" aria-hidden="true">
       <img src="media/sitting-room.jpg" class="is-active" alt="">
@@ -442,5 +486,6 @@
 })();
 </script>
 <script src="script.js"></script>
+
 </body>
 </html>
