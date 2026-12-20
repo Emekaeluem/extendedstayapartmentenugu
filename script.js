@@ -105,26 +105,3 @@ if (video && soundBtn) {
     setSound(!video.muted);
   });
 }
-
-// New booking section (third homepage section).
-// Uses its own IDs (bk-*) and the WhatsApp helper waLink from above.
-(function () {
-  const form = document.getElementById("bk-form");
-  if (!form) return;
-
-  const guestsEl = document.getElementById("bk-guests");
-  const unitEl = document.getElementById("bk-unit");
-
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-
-    const units = { any: "Any apartment", "1": "One bedroom", "2": "Two bedroom" };
-    const msg = [
-      "Hello, I'd like to check availability at Extended Stay Apartment Enugu.",
-      `Guests: ${guestsEl.value}`,
-      `Apartment: ${units[unitEl.value]}`
-    ].join("\n");
-
-    window.open(waLink(msg), "_blank", "noopener");
-  });
-})();
