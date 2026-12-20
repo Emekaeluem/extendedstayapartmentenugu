@@ -10,6 +10,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>
+    document.documentElement.classList.add("js");
+    (function () {
+      var ready = function () { document.documentElement.classList.add("is-ready"); };
+      if (document.readyState === "complete") ready(); else window.addEventListener("load", ready);
+      setTimeout(ready, 4000);
+    })();
+  </script>
 </head>
 <body>
 
@@ -92,14 +100,14 @@
 
   <section class="offer" id="stays">
     <div class="offer-in">
-      <header class="offer-head">
+      <header class="offer-head" data-reveal>
         <p class="eyebrow">Flexible stays. Better value.</p>
         <h2>Stay your way. Save more as you stay longer.</h2>
         <p>Choose a stay that works for your schedule. Whether you're visiting for a night, spending a week in Enugu or settling in for a month, enjoy the comfort of a fully furnished apartment.</p>
       </header>
 
       <div class="stage">
-        <article class="dcard">
+        <article class="dcard" data-reveal style="--i:0">
           <div class="dcard-media">
             <img class="dcard-img" src="media/interior-1.webp" alt="Furnished nightly stay apartment" loading="lazy">
             <span class="tag">Flexible</span>
@@ -111,13 +119,13 @@
             </div>
             <p class="dcard-sub">Perfect for short visits, quick business trips and overnight stays.</p>
             <div class="dcard-foot">
-              <span class="price">₦[Rate]</span>
+              <span class="price" data-price="nightly">To be confirmed</span>
               <a class="book" href="#" data-wa="Hello, I'd like to enquire about a nightly stay at Extended Stay Apartment Enugu.">Enquire now <span class="book-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a>
             </div>
           </div>
         </article>
 
-        <article class="dcard">
+        <article class="dcard" data-reveal style="--i:1">
           <div class="dcard-media">
             <img class="dcard-img" src="media/interior-2.jpg" alt="Furnished weekly stay apartment" loading="lazy">
             <span class="tag">Settle in</span>
@@ -129,13 +137,13 @@
             </div>
             <p class="dcard-sub">More room to settle in, without the rush.</p>
             <div class="dcard-foot">
-              <span class="price">₦[Rate]</span>
+              <span class="price" data-price="weekly">To be confirmed</span>
               <a class="book" href="#" data-wa="Hello, I'd like to enquire about a weekly stay at Extended Stay Apartment Enugu.">Enquire now <span class="book-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a>
             </div>
           </div>
         </article>
 
-        <article class="dcard">
+        <article class="dcard is-feature" data-reveal style="--i:2">
           <div class="dcard-media">
             <img class="dcard-img" src="media/interior-3.jpg" alt="Furnished monthly stay apartment" loading="lazy">
             <span class="tag gold">Best value</span>
@@ -146,18 +154,19 @@
               <span class="pill-out">Per month</span>
             </div>
             <p class="dcard-sub">Settle in and enjoy better value the longer you stay.</p>
+            <p class="price-note" data-monthly-night></p>
             <div class="dcard-foot">
-              <span class="price">₦[Rate]</span>
+              <span class="price" data-price="monthly">To be confirmed</span>
               <a class="book" href="#" data-wa="Hello, I'd like to enquire about a monthly stay at Extended Stay Apartment Enugu.">Enquire now <span class="book-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></a>
             </div>
           </div>
         </article>
       </div>
 
-      <div class="pair" id="pair">
+      <div class="pair" id="pair" data-reveal style="--i:0">
         <div class="savings">
           <p class="eyebrow">Your monthly savings</p>
-          <p class="save-big">Save ₦[Amount] <span>per night</span></p>
+          <p class="save-big" data-save>Savings to be confirmed</p>
           <p class="savings-note">Compared with the nightly rate.</p>
         </div>
         <div class="help">
@@ -171,7 +180,7 @@
 
   <section class="bk" id="book-search" aria-labelledby="bk-title">
     <div class="bk-wrap">
-      <div class="bk-media">
+      <div class="bk-media" data-reveal>
         <img class="bk-img" src="media/interior-1.webp" alt="" width="1024" height="683" loading="lazy" decoding="async">
         <div class="bk-shade" aria-hidden="true"></div>
         <div class="bk-copy">
@@ -255,28 +264,28 @@
   </section>
   <section class="trust" aria-labelledby="trust-title">
     <div class="trust-in">
-      <header class="trust-head">
+      <header class="trust-head" data-reveal>
         <p class="eyebrow">The details that matter</p>
         <h2 id="trust-title">A comfortable stay starts with the right essentials.</h2>
       </header>
       <ul class="trust-list">
-        <li class="trust-item">
+        <li class="trust-item" data-reveal style="--i:0">
           <span class="trust-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>
           <div><h3>Reliable Power</h3><p>Power backup available.</p></div>
         </li>
-        <li class="trust-item">
+        <li class="trust-item" data-reveal style="--i:1">
           <span class="trust-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 10 4-1.8 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg></span>
           <div><h3>24/7 Security</h3><p>Security throughout your stay.</p></div>
         </li>
-        <li class="trust-item">
+        <li class="trust-item" data-reveal style="--i:2">
           <span class="trust-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0"/><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg></span>
           <div><h3>Fast Wi-Fi</h3><p>Stay connected wherever you are.</p></div>
         </li>
-        <li class="trust-item">
+        <li class="trust-item" data-reveal style="--i:3">
           <span class="trust-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 6.5 6.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/><path d="M3 11h18v5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H6v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="13.5" r=".6"/><circle cx="16.5" cy="13.5" r=".6"/></svg></span>
           <div><h3>Guest Parking</h3><p>Convenient parking for guests.</p></div>
         </li>
-        <li class="trust-item">
+        <li class="trust-item" data-reveal style="--i:4">
           <span class="trust-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
           <div><h3>Prime Location</h3><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Plot+3+Victory+Estate+Old+Airport+Road+Enugu+State+Nigeria" target="_blank" rel="noopener">Plot 3 Victory Estate, Old Airport Road, Enugu.</a></p></div>
         </li>
@@ -286,7 +295,7 @@
 
   <section class="reviews" id="reviews" aria-labelledby="reviews-title">
     <div class="reviews-in">
-      <header class="reviews-head">
+      <header class="reviews-head" data-reveal>
         <div>
           <p class="eyebrow">Experiences that matter</p>
           <h2 id="reviews-title">Don't Just Take Our Word for It.</h2>
@@ -294,7 +303,7 @@
         <p class="reviews-lead">The best way to understand a stay is through the experiences of those who have been here. Discover what our guests have to say about their time at Extended Stay Apartment Enugu.</p>
       </header>
 
-      <div class="reviews-track" id="reviews-track" tabindex="0" aria-label="Guest reviews. Use the arrow keys or buttons to browse."></div>
+      <div class="reviews-track" id="reviews-track" data-reveal-group tabindex="0" aria-label="Guest reviews. Use the arrow keys or buttons to browse."></div>
 
       <div class="reviews-ctrl">
         <button class="tour-btn" id="rev-prev" type="button" aria-label="Previous review">
@@ -309,15 +318,15 @@
   </section>
 
   <section class="cta" id="book" aria-labelledby="cta-title">
-    <div class="cta-bg" aria-hidden="true">
+    <div class="cta-bg" aria-hidden="true" data-reveal>
       <img src="media/sitting-room.jpg" alt="" loading="lazy">
     </div>
     <div class="cta-shade" aria-hidden="true"></div>
     <div class="cta-in">
-      <p class="eyebrow">Your stay in Enugu</p>
-      <h2 id="cta-title">A Stay You Can Picture. <span class="cta-gold">A Place You'll Love Coming Back To.</span></h2>
-      <p class="cta-lead">Looking for a comfortable, fully furnished apartment in Enugu? Let's help you find the right space for your stay.</p>
-      <a class="cta-btn" href="#" data-wa="Hello, I'd like to enquire about a stay at Extended Stay Apartment Enugu.">
+      <p class="eyebrow" data-reveal style="--i:0">Your stay in Enugu</p>
+      <h2 id="cta-title" data-reveal style="--i:1">A Stay You Can Picture. <span class="cta-gold">A Place You'll Love Coming Back To.</span></h2>
+      <p class="cta-lead" data-reveal style="--i:2">Looking for a comfortable, fully furnished apartment in Enugu? Let's help you find the right space for your stay.</p>
+      <a class="cta-btn" data-reveal style="--i:3" href="#" data-wa="Hello, I'd like to enquire about a stay at Extended Stay Apartment Enugu.">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20.5 4.4 16A8.5 8.5 0 1 1 8 19.6z"/><path d="M9.2 8.6c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.6 1.4c.1.3 0 .5-.2.7l-.4.5c.5 1 1.3 1.8 2.3 2.3l.5-.4c.2-.2.4-.2.7-.1l1.4.7c.3.1.4.3.4.5v.5c0 .3 0 .6-.5.9-.5.3-1.2.5-2.1.3-1.5-.4-3-1.4-4.2-2.7-1.1-1.2-2.1-2.8-2.3-4.1-.1-.6.1-1 .5-1.5z"/></svg>
         <span>ENQUIRE ON WHATSAPP</span>
       </a>
@@ -365,6 +374,7 @@
     count.textContent = String(current + 1).padStart(2, "0");
     var card = cards[current];
     rail.scrollTo({ left: card.offsetLeft - 4, behavior: "smooth" });
+    if (!autoTick && typeof resetTourTimer === "function") resetTourTimer();
   }
 
   cards.forEach(function (c, k) { c.addEventListener("click", function () { show(k); }); });
@@ -374,7 +384,28 @@
     if (e.key === "ArrowRight") show(current + 1);
     if (e.key === "ArrowLeft") show(current - 1);
   });
+  // Auto-advance. Pauses while the visitor hovers, touches or focuses the tour,
+  // restarts after a manual choice, and stays still for reduced-motion users.
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var autoTimer = null, autoTick = false, hovered = false, focused = false, pausedUntil = 0;
+  function tickTour() {
+    if (hovered || focused || document.hidden || Date.now() < pausedUntil) return;
+    autoTick = true;
+    show(current + 1);
+    autoTick = false;
+  }
+  function resetTourTimer() {
+    clearInterval(autoTimer);
+    if (!reduceMotion) autoTimer = setInterval(tickTour, 6000);
+  }
+  root.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hovered = true; });
+  root.addEventListener("pointerleave", function () { hovered = false; });
+  root.addEventListener("pointerdown", function () { pausedUntil = Date.now() + 8000; });
+  root.addEventListener("focusin", function () { focused = true; });
+  root.addEventListener("focusout", function () { focused = false; });
+
   show(0);
+  resetTourTimer();
 })();
 </script>
 <script>
@@ -453,7 +484,32 @@
     if (e.key === "ArrowLeft") track.scrollBy({ left: -step(), behavior: "smooth" });
   });
   window.addEventListener("resize", update);
+  // Auto-advance every 7 seconds. Pauses on hover, touch or focus, loops back to the
+  // first review at the end, and stays still for reduced-motion users.
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var autoTimer = null, hovered = false, focused = false, pausedUntil = 0;
+  function tickReviews() {
+    if (total < 2 || hovered || focused || document.hidden || Date.now() < pausedUntil) return;
+    if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) {
+      track.scrollTo({ left: 0, behavior: "smooth" });
+    } else {
+      track.scrollBy({ left: step(), behavior: "smooth" });
+    }
+  }
+  function resetReviewTimer() {
+    clearInterval(autoTimer);
+    if (!reduceMotion && total > 1) autoTimer = setInterval(tickReviews, 7000);
+  }
+  track.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hovered = true; });
+  track.addEventListener("pointerleave", function () { hovered = false; });
+  track.addEventListener("pointerdown", function () { pausedUntil = Date.now() + 8000; });
+  track.addEventListener("focusin", function () { focused = true; });
+  track.addEventListener("focusout", function () { focused = false; });
+  prev.addEventListener("click", resetReviewTimer);
+  next.addEventListener("click", resetReviewTimer);
+
   update();
+  resetReviewTimer();
 })();
 </script>
 <script src="script.js"></script>
