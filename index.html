@@ -269,6 +269,24 @@
     </div>
   </section>
 
+  <section class="reviews" id="reviews" aria-labelledby="reviews-title" hidden>
+    <div class="reviews-in">
+      <header class="reviews-head">
+        <p class="eyebrow">Guest reviews</p>
+        <h2 id="reviews-title">What guests say</h2>
+      </header>
+      <div class="reviews-list" id="reviews-list"></div>
+    </div>
+  </section>
+
+  <section class="cta-band" id="book" aria-labelledby="cta-title">
+    <div class="cta-in">
+      <p class="eyebrow">Ready when you are</p>
+      <h2 id="cta-title">Ready to settle in?</h2>
+      <p>Message us on WhatsApp with your dates and we'll help you find the right stay.</p>
+      <a class="cta-btn" href="#" data-wa="Hello, I'd like to book a stay at Extended Stay Apartment Enugu.">BOOK YOUR STAY</a>
+    </div>
+  </section>
 </main>
 
 <footer class="ftr">
@@ -320,6 +338,41 @@
     if (e.key === "ArrowLeft") show(current - 1);
   });
   show(0);
+})();
+</script>
+<script>
+// Guest reviews: add real reviews to this list. The section stays hidden while it is empty.
+// Example entry: { name: "Guest name", stay: "Stayed 3 weeks", rating: 5, text: "Review text" }
+(function () {
+  var REVIEWS = [];
+  var section = document.getElementById("reviews");
+  var list = document.getElementById("reviews-list");
+  if (!section || !list || REVIEWS.length === 0) return;
+  section.hidden = false;
+  REVIEWS.forEach(function (r) {
+    var rating = Math.max(1, Math.min(5, r.rating || 5));
+    var card = document.createElement("article");
+    card.className = "review-card";
+    var stars = document.createElement("p");
+    stars.className = "stars";
+    stars.setAttribute("aria-label", rating + " out of 5 stars");
+    stars.textContent = "★".repeat(rating) + "☆".repeat(5 - rating);
+    var text = document.createElement("p");
+    text.className = "review-text";
+    text.textContent = "“" + r.text + "”";
+    var meta = document.createElement("div");
+    meta.className = "review-meta";
+    var name = document.createElement("strong");
+    name.textContent = r.name;
+    var stay = document.createElement("span");
+    stay.textContent = r.stay || "";
+    meta.appendChild(name);
+    meta.appendChild(stay);
+    card.appendChild(stars);
+    card.appendChild(text);
+    card.appendChild(meta);
+    list.appendChild(card);
+  });
 })();
 </script>
 <script src="script.js"></script>
