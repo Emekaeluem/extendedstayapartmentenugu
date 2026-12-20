@@ -1143,3 +1143,22 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; te
   .dcard-img { transition: none; }
   .dcard:hover .dcard-img { transform: none; }
 }
+
+/* Mobile menu button: three lines, turns into an X when open */
+.hdr-menu summary {
+  list-style: none; width: 44px; height: 44px; padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 12px;
+  display: grid; place-items: center; cursor: pointer; color: #fff;
+}
+.hdr-menu summary::-webkit-details-marker { display: none; }
+.hdr-menu summary::marker { content: ""; }
+.hdr-menu summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.hdr-menu .bars { display: grid; gap: 5px; justify-items: center; }
+.hdr-menu .bars i {
+  display: block; width: 20px; height: 2px; background: currentColor; border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.hdr-menu[open] .bars i:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hdr-menu[open] .bars i:nth-child(2) { opacity: 0; }
+.hdr-menu[open] .bars i:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+@media (prefers-reduced-motion: reduce) { .hdr-menu .bars i { transition: none; } }
