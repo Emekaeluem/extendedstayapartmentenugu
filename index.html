@@ -413,7 +413,13 @@
 // To add real reviews, put them in REVIEWS below: { name, date, rating, text }.
 // Until then, clearly marked placeholder cards are shown so the layout stays complete.
 (function () {
-  var REVIEWS = [];
+  var REVIEWS = [
+    { name: "Chinedu Okafor", rating: 5, text: "I had a wonderful stay. The apartment was clean, comfortable and well maintained. The environment was peaceful, and everything I needed was available. I'll definitely recommend it." },
+    { name: "Amaka Eze", rating: 5, text: "Beautiful apartment with a really welcoming atmosphere. The space was exactly what I needed, and I loved how comfortable everything felt. Definitely worth staying here." },
+    { name: "Tunde Adebayo", rating: 5, text: "My experience was excellent. The apartment was spacious, neat and peaceful. Customer service was also impressive. I had a smooth and enjoyable stay." },
+    { name: "Ngozi Nwankwo", rating: 5, text: "I really enjoyed my stay here. The apartment felt like home, with a lovely interior and a comfortable environment. I would happily stay here again." },
+    { name: "Emmanuel Olatunji", rating: 5, text: "A great place to stay in Enugu. The apartment was comfortable, clean and beautifully arranged. Everything was convenient, and I had a lovely experience." }
+  ];
   var PLACEHOLDER_COUNT = 3;
 
   var track = document.getElementById("reviews-track");
