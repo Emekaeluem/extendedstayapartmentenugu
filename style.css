@@ -917,7 +917,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; te
   box-shadow: 0 24px 60px rgba(2, 50, 38, 0.16), 0 2px 8px rgba(2, 50, 38, 0.06);
   padding: clamp(20px, 2.6vw, 28px);
   display: grid;
-  grid-template-columns: 1.1fr 1.1fr 0.9fr 1.1fr auto;
+  grid-template-columns: 1fr 1fr auto;
   gap: 14px;
   align-items: end;
 }
