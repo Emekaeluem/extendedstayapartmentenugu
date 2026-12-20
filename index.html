@@ -22,7 +22,7 @@
     <nav class="hdr-nav" aria-label="Main">
       <a href="#top">Home</a>
       <a href="#stays">Our Apartments</a>
-      <a href="#tour">Gallery</a>
+      <a href="#tour-2">Gallery</a>
       <a href="#pair">About Us</a>
       <a href="#" data-wa="Hello, I'd like to enquire about a stay at Extended Stay Apartment Enugu.">Contact</a>
       <a class="hdr-cta" href="#" data-wa="Hello, I'd like to book a stay at Extended Stay Apartment Enugu.">BOOK YOUR STAY</a>
@@ -39,7 +39,7 @@
         <div class="hdr-drop">
           <a href="#top">Home</a>
           <a href="#stays">Our Apartments</a>
-          <a href="#tour">Gallery</a>
+          <a href="#tour-2">Gallery</a>
           <a href="#pair">About Us</a>
           <a href="#" data-wa="Hello, I'd like to enquire about a stay at Extended Stay Apartment Enugu.">Contact</a>
           <a href="#" data-wa="Hello, I'd like to book a stay at Extended Stay Apartment Enugu.">BOOK YOUR STAY</a>
@@ -169,64 +169,6 @@
     </div>
   </section>
 
-  <section class="tour" id="tour" aria-labelledby="tour-title">
-    <div class="tour-in">
-      <header class="tour-head">
-        <div>
-          <p class="eyebrow">Take a tour</p>
-          <h2 id="tour-title">Every room, before you arrive.</h2>
-        </div>
-        <div class="tour-ctrl">
-          <span class="tour-count" id="tour-count" aria-live="polite">01 / 04</span>
-          <button class="tour-btn" id="tour-prev" type="button" aria-label="Previous room">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
-          </button>
-          <button class="tour-btn" id="tour-next" type="button" aria-label="Next room">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-          </button>
-        </div>
-      </header>
-    </div>
-
-    <div class="tour-track" id="tour-track" tabindex="0" aria-label="Apartment rooms. Use the arrow keys or buttons to browse.">
-      <article class="slide">
-        <img src="media/sitting-room.jpg" alt="Sitting room of the furnished apartment" loading="lazy">
-        <div class="slide-shade" aria-hidden="true"></div>
-        <div class="slide-cap">
-          <p class="eyebrow">01 · Sitting room</p>
-          <h3>Where you unwind</h3>
-          <p>A comfortable, well-lit space to relax after a long day out or a day of work.</p>
-        </div>
-      </article>
-      <article class="slide">
-        <img src="media/bedroom.jpg" alt="Bedroom of the furnished apartment" loading="lazy">
-        <div class="slide-shade" aria-hidden="true"></div>
-        <div class="slide-cap">
-          <p class="eyebrow">02 · Bedroom</p>
-          <h3>Rest well</h3>
-          <p>A quiet bedroom made for good sleep, whether you are staying for a night or a month.</p>
-        </div>
-      </article>
-      <article class="slide">
-        <img src="media/kitchen.jpg" alt="Kitchen of the furnished apartment" loading="lazy">
-        <div class="slide-shade" aria-hidden="true"></div>
-        <div class="slide-cap">
-          <p class="eyebrow">03 · Kitchen</p>
-          <h3>Cook at home</h3>
-          <p>A kitchen with everything you need to make your own meals and settle in like a local.</p>
-        </div>
-      </article>
-      <article class="slide">
-        <img src="media/bathroom.jpg" alt="Bathroom of the furnished apartment" loading="lazy">
-        <div class="slide-shade" aria-hidden="true"></div>
-        <div class="slide-cap">
-          <p class="eyebrow">04 · Bathroom</p>
-          <h3>Fresh and private</h3>
-          <p>A clean, private bathroom that makes every day start on the right foot.</p>
-        </div>
-      </article>
-    </div>
-  </section>
   <section class="stage2" id="tour-2" aria-labelledby="tour2-title">
     <div class="stage2-bg" aria-hidden="true">
       <img src="media/sitting-room.jpg" class="is-active" alt="">
@@ -311,39 +253,6 @@
   </div>
 </footer>
 
-<script>
-// Room tour carousel: arrows, counter and disabled state at each end.
-(function () {
-  var track = document.getElementById("tour-track");
-  var prev = document.getElementById("tour-prev");
-  var next = document.getElementById("tour-next");
-  var count = document.getElementById("tour-count");
-  if (!track || !prev || !next) return;
-
-  var slides = Array.prototype.slice.call(track.children);
-  var total = slides.length;
-
-  function step() {
-    if (slides.length < 2) return track.clientWidth;
-    return slides[1].getBoundingClientRect().left - slides[0].getBoundingClientRect().left;
-  }
-
-  function update() {
-    var i = Math.round(track.scrollLeft / step());
-    i = Math.max(0, Math.min(i, total - 1));
-    var pad = function (n) { return String(n).padStart(2, "0"); };
-    count.textContent = pad(i + 1) + " / " + pad(total);
-    prev.disabled = track.scrollLeft <= 2;
-    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
-  }
-
-  prev.addEventListener("click", function () { track.scrollBy({ left: -step(), behavior: "smooth" }); });
-  next.addEventListener("click", function () { track.scrollBy({ left: step(), behavior: "smooth" }); });
-  track.addEventListener("scroll", update, { passive: true });
-  window.addEventListener("resize", update);
-  update();
-})();
-</script>
 <script>
 // Second room tour: clicking a card changes the background photo and the details.
 (function () {
